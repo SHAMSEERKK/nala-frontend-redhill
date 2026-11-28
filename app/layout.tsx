@@ -1,14 +1,60 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geist, Yeseva_One } from "next/font/google";
+import BookingDialog from "@/components/BookingDialog";
+import Footer from "@/components/Footer";
+import FooterCta from "@/components/FooterCta";
+import Header from "@/components/Header";
+import { site } from "@/components/restaurant-details";
 import "./globals.css";
 
+// stand-ins for Bogota and Neue Haas Grotesk (licensed) until their font files are added
+const yeseva = Yeseva_One({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-yeseva",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-geist",
+});
+
+// Shared by every page. Canonical URLs are set per page (a canonical here would point every page at the
+// home page), and Open Graph carries no title or description so each page's own are used for previews.
+// The share image (opengraph-image.tsx) and icons (icon.tsx, apple-icon.tsx) are file conventions in app/.
 export const metadata: Metadata = {
-  title: "Nala",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "NALA — Royal Indian Cuisine",
+    template: "%s — NALA",
+  },
+  description: `Royal Indian cooking, done the slow way. NALA brings the dishes of India’s royal kitchens to ${site.address.streetAddress}, ${site.address.addressLocality}. Book a table for lunch or dinner.`,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_GB",
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#303d2c", // forest-deep, the page background
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en-GB" className={`${yeseva.variable} ${geist.variable}`}>
+      <body>
+        <BookingDialog>
+          <Header />
+          {children}
+          <FooterCta />
+          <Footer />
+        </BookingDialog>
+      </body>
     </html>
   );
 }

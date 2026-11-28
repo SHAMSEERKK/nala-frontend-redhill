@@ -1,5 +1,248 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@import "tailwindcss";
+
+/* NALA brand tokens — from the NALA brand book.
+   Official colors: Deep Forest Green #475145, Muted Gold #B4A37E.
+   Supporting colors are sampled from the brand book artwork. */
+@theme {
+  /* brand */
+  --color-forest: #475145; /* Deep Forest Green (official) */
+  --color-gold: #b4a37e; /* Muted Gold — typography & icons (official) */
+
+  /* supporting */
+  --color-cream: #f4d7a9; /* headings & body text on green */
+  --color-sand: #dcd1bb; /* body copy on dark green — warm off-white, 7.6:1 on forest-deep */
+  --color-forest-dark: #394634; /* raised surfaces, patterns */
+  --color-forest-deep: #303d2c; /* page background */
+  --color-forest-night: #171d15; /* darkest — feature sections for contrast */
+  --color-gold-deep: #a99169; /* pattern line work, hover on gold */
+  --color-parchment: #c6b495; /* light sections — use forest-deep text */
+
+  /* Bogota and Neue Haas Grotesk are licensed fonts; fallbacks render until font files are added */
+  --font-sans: "Neue Haas Grotesk Text", "Neue Haas Grotesk Display", var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Bogota", var(--font-yeseva), Georgia, "Times New Roman", serif;
+
+  --tracking-tight: -0.01em; /* body */
+  --tracking-wide: 0.02em; /* headings */
+  --tracking-widest: 0.2em; /* uppercase labels */
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-relaxed: 1.7;
+
+  --ease-brand: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-wheel: cubic-bezier(0.76, 0, 0.24, 1); /* hero wheel turn */
+
+  /* header height: 104px mobile, 144px tablet/desktop (see base layer) — h-header, pt-header, -mt-header */
+  --spacing-header: 6.5rem;
+  /* header height once scrolled: 72px mobile, 96px tablet/desktop — h-header-compact */
+  --spacing-header-compact: 4.5rem;
+  /* vertical padding of every page section: 64px mobile, 80px tablet, 96px desktop — py-section,
+     pt-section, pb-section. Two neighbouring sections put two of these between their content */
+  --spacing-section: 4rem;
+
+  --animate-progress: progress linear both; /* duration set inline */
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* semantic colors */
+@theme inline {
+  --color-background: var(--color-forest-deep);
+  --color-surface: var(--color-forest-dark);
+  --color-foreground: var(--color-cream);
+  --color-muted: var(--color-gold); /* 4.6:1 on forest-deep; large text only on forest (3.35:1) */
+  --color-accent: var(--color-gold);
+  --color-border: color-mix(in srgb, var(--color-gold) 35%, transparent);
+}
+
+@theme {
+  /* font sizes — named by px at the design widths (393 / 744 / 1440) */
+  --text-72: 4.5rem;
+  --text-72--line-height: 1.1;
+  --text-64: 4rem;
+  --text-64--line-height: 1.1;
+  --text-56: 3.5rem;
+  --text-56--line-height: 1.1;
+  --text-48: 3rem;
+  --text-48--line-height: 1.1;
+  --text-40: 2.5rem;
+  --text-40--line-height: 1.1;
+  --text-36: 2.25rem;
+  --text-36--line-height: 1.1;
+  --text-32: 2rem;
+  --text-32--line-height: 1.25;
+  --text-28: 1.75rem;
+  --text-28--line-height: 1.25;
+  --text-24: 1.5rem;
+  --text-24--line-height: 1.25;
+  --text-22: 1.375rem;
+  --text-22--line-height: 1.35;
+  --text-20: 1.25rem;
+  --text-20--line-height: 1.35;
+  --text-18: 1.125rem;
+  --text-18--line-height: 1.5;
+  --text-16: 1rem;
+  --text-16--line-height: 1.5;
+  --text-14: 0.875rem;
+  --text-14--line-height: 1.5;
+  --text-12: 0.75rem;
+  --text-12--line-height: 1.5;
+  --text-11: 0.6875rem; /* eyebrow subheadings */
+  --text-11--line-height: 1.5;
+}
+
+@layer base {
+  /* 1rem = 16px at 393px (mobile), 744px (tablet), 1440px (desktop design) */
+  html {
+    @apply text-[4.07125vw] sm:text-[2.150538vw] lg:text-[1.111111vw];
+    /* Yeseva One has a single weight; show it as drawn rather than faux-bolded */
+    font-synthesis-weight: none;
+  }
+
+  @media (width >= 40rem) {
+    :root {
+      --spacing-header: 9rem;
+      --spacing-header-compact: 6rem;
+      --spacing-section: 5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --spacing-section: 6rem;
+    }
+  }
+
+  body {
+    @apply bg-background text-16 tracking-tight text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold tracking-wide text-foreground;
+  }
+
+  h1 {
+    @apply text-40 sm:text-48 lg:text-56;
+  }
+
+  h2 {
+    @apply text-32 sm:text-36 lg:text-40;
+  }
+
+  h3 {
+    @apply text-24 sm:text-28 lg:text-32;
+  }
+
+  h4 {
+    @apply text-20 sm:text-22 lg:text-24;
+  }
+
+  ::selection {
+    @apply bg-gold text-forest-deep;
+  }
+}
+
+/* 16 / 40 / 80px side padding at 393 / 744 / 1440 */
+@utility container-fill {
+  @apply px-4 sm:px-10 lg:px-20;
+}
+
+/* fine film grain — breaks up banding in large dark gradients */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Caption backdrop: forest-night rising from the bottom edge on an eased curve,
+   so the text stays readable on bright photos without a visible band. */
+@utility bg-scrim {
+  --c: var(--color-forest-night);
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--c) 85%, transparent) 0%,
+    color-mix(in srgb, var(--c) 80.8%, transparent) 15.5%,
+    color-mix(in srgb, var(--c) 70.1%, transparent) 29%,
+    color-mix(in srgb, var(--c) 55.1%, transparent) 41.2%,
+    color-mix(in srgb, var(--c) 38.3%, transparent) 52.9%,
+    color-mix(in srgb, var(--c) 22%, transparent) 64.7%,
+    color-mix(in srgb, var(--c) 8.8%, transparent) 77.5%,
+    color-mix(in srgb, var(--c) 1.1%, transparent) 91.9%,
+    transparent 100%
+  );
+}
+
+/* Photo eases out of a slight zoom as it scrolls into view, done by the time it reaches
+   mid-screen. Scroll-driven: browsers without scroll timelines show it at rest.
+   The timeline must follow the animation shorthand, which resets it. */
+@utility animate-settle {
+  animation: settle linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 50%;
+}
+
+@keyframes settle {
+  from {
+    scale: 1.12;
+  }
+}
+
+/* Lotus-and-arch lattice from the NALA brand book, as a repeating mask: the element's
+   background colour shows through the lines and lotuses (e.g. `bg-gold/8 pattern-lotus`).
+   Size one repeat with --pattern-size (width; the height follows the tile's 234:263.6 ratio). */
+@utility pattern-lotus {
+  mask-image: url("/patterns/lotus-lattice.svg");
+  mask-repeat: repeat;
+  mask-size: var(--pattern-size, 14rem) auto;
+  mask-position: center top;
+}
+
+/* Keeps only the edges of an element: clear inside an ellipse matched to the box, fading
+   in toward the sides and fully visible in the corners. --edge-from is where the fade
+   starts and --edge-to where it is complete (100% = the box's edge midpoints). */
+@utility mask-edges {
+  mask-image: radial-gradient(
+    ellipse closest-side at 50% 50%,
+    transparent var(--edge-from, 55%),
+    black var(--edge-to, 100%)
+  );
+}
+
+/* Fades an element in over its top 15% and out over its bottom 15%. On the desktop hero
+   the element fills the screen, so this is 0 → 15vh and 85vh → 100vh. */
+@utility mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+/* Soft shade from an element's top-left corner, for a small label over a photo; eased so
+   it reads as shadow, not a shape. Strong enough for white text on a bright window. */
+@utility bg-scrim-corner {
+  --c: var(--color-forest-night);
+  background-image: radial-gradient(
+    ellipse 55% 60% at 0% 0%,
+    color-mix(in srgb, var(--c) 80%, transparent) 0%,
+    color-mix(in srgb, var(--c) 74%, transparent) 20%,
+    color-mix(in srgb, var(--c) 56%, transparent) 40%,
+    color-mix(in srgb, var(--c) 33%, transparent) 60%,
+    color-mix(in srgb, var(--c) 12%, transparent) 80%,
+    transparent 100%
+  );
+}
+
+/* Long text runs under the transparent header and into the nav, so on text pages (the policies,
+   whose <main> carries data-text-page) the header fills in with the page colour once scrolled. */
+@layer base {
+  body:has(main[data-text-page]) header[data-scrolled] {
+    background-color: var(--color-background);
+  }
 }
