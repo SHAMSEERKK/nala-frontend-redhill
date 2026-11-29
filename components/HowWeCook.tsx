@@ -37,8 +37,11 @@ export default function HowWeCook() {
         {/* heading and note side by side on desktop, as on the FAQ */}
         <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
           <div>
-            <p className="text-11 font-medium tracking-widest text-gold uppercase">How We Cook</p>
+            <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">
+              How We Cook
+            </p>
             <h2
+              data-reveal="lines"
               id="how-we-cook-title"
               className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
             >
@@ -47,7 +50,7 @@ export default function HowWeCook() {
               from the royal kitchen
             </h2>
           </div>
-          <p className="mt-4 max-w-88 text-16 leading-[1.5] text-pretty text-sand lg:mt-0">
+          <p data-reveal="lines" className="mt-4 max-w-88 text-16 leading-[1.5] text-pretty text-sand lg:mt-0">
             Recipes change from one royal court to the next. The rules in our kitchen never do.
           </p>
         </div>
@@ -63,8 +66,9 @@ export default function HowWeCook() {
                 sizes="(min-width: 1024px) 19vw, (min-width: 640px) 39vw, 86vw"
                 className="m-3"
                 imageClassName={`motion-safe:animate-settle ${pillar.imageClassName ?? ""}`}
+                reveal
               />
-              <div className="mt-8 px-3 text-center">
+              <div data-reveal="rise" className="mt-8 px-3 text-center">
                 <p className="text-11 font-medium tracking-widest text-gold tabular-nums">{pad(i + 1)}</p>
                 <h3 className="mt-3 text-24 text-balance text-white">{pillar.title}</h3>
                 <p className="mx-auto mt-3 max-w-88 text-16 leading-[1.5] text-pretty text-sand">{pillar.body}</p>

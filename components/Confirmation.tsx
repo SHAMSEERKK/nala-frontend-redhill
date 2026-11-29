@@ -56,11 +56,11 @@ type ConfirmationProps = {
 export default function Confirmation({ eyebrow, title, intro, rows, children, actions }: ConfirmationProps) {
   return (
     <>
-      <p className="text-11 font-medium tracking-widest text-gold uppercase">{eyebrow}</p>
-      <h1 className="mt-3 text-balance text-white">{title}</h1>
-      <p className="mx-auto mt-4 max-w-100 text-16 leading-[1.5] text-pretty text-sand">{intro}</p>
+      <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">{eyebrow}</p>
+      <h1 data-reveal="rise" className="mt-3 text-balance text-white">{title}</h1>
+      <p data-reveal="rise" className="mx-auto mt-4 max-w-100 text-16 leading-[1.5] text-pretty text-sand">{intro}</p>
       {rows && (
-        <dl className="mt-8 text-left">
+        <dl data-reveal="stagger" className="mt-8 text-left">
           {rows.map(([term, value]) => (
             <div key={term} className="flex items-baseline justify-between gap-6 border-t border-gold/10 py-3 last:border-b">
               <dt className="shrink-0 text-11 font-medium tracking-widest text-sand/70 uppercase">{term}</dt>
@@ -70,7 +70,7 @@ export default function Confirmation({ eyebrow, title, intro, rows, children, ac
         </dl>
       )}
       {children}
-      <div className="mt-8 flex flex-wrap justify-center gap-3">{actions}</div>
+      <div data-reveal="rise" className="mt-8 flex flex-wrap justify-center gap-3">{actions}</div>
     </>
   );
 }

@@ -35,7 +35,10 @@ export default function Statement() {
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grain opacity-[0.07] mix-blend-soft-light" />
 
       <div className="relative container-fill grid grid-cols-12 gap-x-4 py-section sm:gap-x-6 lg:gap-x-10">
-        <h2 className="col-span-12 text-24 leading-snug tracking-tight text-pretty text-white sm:text-32 lg:text-40">
+        <h2
+          data-reveal="lines"
+          className="col-span-12 text-24 leading-snug tracking-tight text-pretty text-white sm:text-32 lg:text-40"
+        >
           Long before NALA,{" "}
           <Photo src="/images/tomatoes-from-the-four-acres-basil.jpg" className="object-[50%_57%]" /> there was
           Nala&nbsp;— a warrior king who mastered the royal kitchen.{" "}
@@ -68,14 +71,15 @@ export default function Statement() {
               ))}
             </svg>
           </div>
-          <p className="font-heading text-20 font-bold text-white sm:text-24">Nala of Nishadha</p>
-          <p className="mt-3 text-14 leading-relaxed text-pretty text-white/80">
+          <p data-reveal="lines" className="font-heading text-20 font-bold text-white sm:text-24">Nala of Nishadha</p>
+          <p data-reveal="lines" className="mt-3 text-14 leading-relaxed text-pretty text-white/80">
             His story is told in the Mahabharata, the great epic of ancient India. Exiled from his kingdom, Nala worked
             in disguise as a royal charioteer and cook&nbsp;— and his food was so remarkable that his queen, Damayanti,
             knew him by its taste alone.
           </p>
           <Link
             href="/about#legend"
+            data-reveal="rise"
             className="group mt-6 flex h-11 w-fit items-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4 sm:mt-8"
           >
             Read the Legend

@@ -57,12 +57,12 @@ export default function EnquiryForm() {
       <RoyalFrame />
       <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
         <div>
-          <p className={label}>Enquiries</p>
-          <h2 id={`${id}-title`} className={heading}>
+          <p data-reveal="rise" className={label}>Enquiries</p>
+          <h2 id={`${id}-title`} data-reveal="lines" className={heading}>
             Send us a message
           </h2>
         </div>
-        <p className="mt-4 max-w-88 text-16 leading-[1.5] text-pretty text-sand lg:mt-0">
+        <p data-reveal="rise" className="mt-4 max-w-88 text-16 leading-[1.5] text-pretty text-sand lg:mt-0">
           Looking for a table? The quickest way is{" "}
           <BookingButton className="text-white underline decoration-gold/50 underline-offset-4 transition-colors duration-150 ease-brand hover:text-gold">
             Reserve a Table

@@ -49,18 +49,23 @@ export default function SignatureDishes() {
         <div className="lg:col-span-5">
           {/* desktop: the copy holds still while the dishes scroll past beside it */}
           <div className="lg:sticky lg:top-[calc(var(--spacing-header-compact)+2rem)]">
-            <p className="text-11 font-medium tracking-widest text-gold uppercase">Signature Dishes</p>
+            <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">
+              Signature Dishes
+            </p>
             {/* type, spacing and buttons follow the hero */}
-            <h2 className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
+            <h2
+              data-reveal="lines"
+              className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
+            >
               From four royal kitchens
               <br />
               to your table
             </h2>
-            <p className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
+            <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
               Every royal court in India had a dish its cooks were famous for. These four never leave our menu, and we
               still cook each one the way its court did.
             </p>
-            <div className="mt-7 flex">
+            <div data-reveal="rise" className="mt-7 flex">
               <Link
                 href="/menu"
                 className="group flex h-11 items-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -93,21 +98,25 @@ export default function SignatureDishes() {
                   viewBox="0 0 300 400"
                   preserveAspectRatio="none"
                   aria-hidden
+                  data-reveal-outline
                   className="absolute -top-3 -left-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] overflow-visible text-gold"
                 >
                   <path d={frame} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
                 </svg>
-                <div className="relative aspect-3/4 bg-surface [clip-path:url(#dish-arch)]">
-                  <Image
-                    src={dish.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 19vw, (min-width: 640px) 39vw, 86vw"
-                    className="object-cover object-[50%_60%] motion-safe:animate-settle"
-                  />
+                {/* the photo opens inside its gold outline; the wrapper keeps the reveal's mask off the arch clip */}
+                <div data-reveal="image" className="overflow-hidden">
+                  <div className="relative aspect-3/4 bg-surface [clip-path:url(#dish-arch)]">
+                    <Image
+                      src={dish.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 19vw, (min-width: 640px) 39vw, 86vw"
+                      className="object-cover object-[50%_60%] motion-safe:animate-settle"
+                    />
+                  </div>
                 </div>
               </div>
-              <div className="mt-8 px-3 text-center">
+              <div data-reveal="rise" className="mt-8 px-3 text-center">
                 <p className="text-11 font-medium tracking-widest text-gold uppercase">
                   <span className="tabular-nums">{pad(i + 1)}</span> · {dish.origin}
                 </p>

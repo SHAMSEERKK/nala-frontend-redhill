@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import FooterCta from "@/components/FooterCta";
 import Header from "@/components/Header";
 import { site } from "@/components/restaurant-details";
+import RevealController from "@/components/RevealController";
 import "./globals.css";
 
 // stand-ins for Bogota and Neue Haas Grotesk (licensed) until their font files are added
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <FooterCta />
           <Footer />
         </BookingDialog>
+        <RevealController />
       </body>
     </html>
   );

@@ -246,3 +246,15 @@
     background-color: var(--color-background);
   }
 }
+
+/* Reveal animations (components/RevealController.tsx): marked elements stay hidden until they animate
+   in, but only when scripts run and motion is welcome; otherwise they simply show. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @layer base {
+    [data-reveal]:not([data-revealed]),
+    [data-reveal-outline]:not([data-revealed]),
+    [data-wheel-intro]:not([data-revealed]) {
+      visibility: hidden;
+    }
+  }
+}

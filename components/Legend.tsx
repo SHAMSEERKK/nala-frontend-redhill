@@ -47,15 +47,18 @@ export default function Legend() {
       <div className="relative container-fill py-section">
         <div className="mx-auto max-w-240">
           <div className="mx-auto max-w-[34rem] text-center">
-            <p className="text-11 font-medium tracking-widest text-gold uppercase">The Legend</p>
+            <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">
+              The Legend
+            </p>
             {/* type follows the other section headings */}
             <h2
+              data-reveal="lines"
               id="legend-title"
               className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
             >
               Nala of Nishadha
             </h2>
-            <p className="mt-4 text-16 leading-[1.5] text-pretty text-sand">
+            <p data-reveal="lines" className="mt-4 text-16 leading-[1.5] text-pretty text-sand">
               His story is told in the Mahabharata, the great epic of ancient India: a king who lost everything, and was
               found again by the taste of his cooking.
             </p>
@@ -77,7 +80,10 @@ export default function Legend() {
                   >
                     <span className="-rotate-45 font-heading text-14 leading-none text-gold">{numerals[i]}</span>
                   </span>
-                  <div className={`max-w-[30rem] lg:max-w-none ${i % 2 === 1 ? "lg:col-start-2" : "lg:text-right"}`}>
+                  <div
+                    data-reveal="rise"
+                    className={`max-w-[30rem] lg:max-w-none ${i % 2 === 1 ? "lg:col-start-2" : "lg:text-right"}`}
+                  >
                     <p className="text-11 font-medium tracking-widest text-gold uppercase">{chapter.place}</p>
                     <h3 className="mt-3 text-24 text-white">{chapter.title}</h3>
                     <p className="mt-3 text-16 leading-[1.5] text-pretty text-sand">{chapter.body}</p>
@@ -94,10 +100,13 @@ export default function Legend() {
                 <path key={i} d={d} />
               ))}
             </svg>
-            <p className="mt-6 font-heading text-24 leading-snug font-bold text-balance text-white sm:text-32">
+            <p
+              data-reveal="lines"
+              className="mt-6 font-heading text-24 leading-snug font-bold text-balance text-white sm:text-32"
+            >
               In India, food cooked to perfection is still called <span className="text-gold">nala&nbsp;paakam</span>.
             </p>
-            <p className="mx-auto mt-4 max-w-[30rem] text-16 leading-[1.5] text-pretty text-sand">
+            <p data-reveal="lines" className="mx-auto mt-4 max-w-[30rem] text-16 leading-[1.5] text-pretty text-sand">
               Tradition even names Nala as the author of a Sanskrit book on cooking, the Pakadarpanam. We took his name as
               a promise to cook the way he did.
             </p>

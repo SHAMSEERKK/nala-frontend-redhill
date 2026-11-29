@@ -16,15 +16,20 @@ export default function Hospitality() {
               <path key={i} d={d} />
             ))}
           </svg>
-          <p className="mt-6 text-11 font-medium tracking-widest text-gold uppercase">Our Welcome</p>
+          <p data-reveal="rise" className="mt-6 text-11 font-medium tracking-widest text-gold uppercase">
+            Our Welcome
+          </p>
           <h2
+            data-reveal="lines"
             id="hospitality-title"
             className="mt-4 text-32 leading-tight tracking-[-0.02em] text-balance text-gold sm:text-48 lg:text-56"
           >
             Atithi Devo Bhava
           </h2>
-          <p className="mt-3 font-heading text-20 font-bold text-white sm:text-24">&ldquo;The guest is god&rdquo;</p>
-          <p className="mx-auto mt-6 max-w-[34rem] text-16 leading-[1.5] text-pretty text-sand">
+          <p data-reveal="lines" className="mt-3 font-heading text-20 font-bold text-white sm:text-24">
+            &ldquo;The guest is god&rdquo;
+          </p>
+          <p data-reveal="lines" className="mx-auto mt-6 max-w-[34rem] text-16 leading-[1.5] text-pretty text-sand">
             It&rsquo;s one of India&rsquo;s oldest teachings, from the Taittiriya Upanishad, and it&rsquo;s how we run
             our dining room: every guest who comes through the door is welcomed like royalty.
           </p>

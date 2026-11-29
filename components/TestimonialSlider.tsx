@@ -56,7 +56,7 @@ export default function TestimonialSlider({ heading, testimonials }: { heading: 
     <>
       <div className="flex items-end justify-between gap-6">
         <div>{heading}</div>
-        <div className="flex shrink-0 gap-3">
+        <div data-reveal="rise" className="flex shrink-0 gap-3">
           <button
             type="button"
             aria-label="Previous reviews"
@@ -82,6 +82,7 @@ export default function TestimonialSlider({ heading, testimonials }: { heading: 
 
       <div
         id="reviews-track"
+        data-reveal="rise"
         ref={track}
         role="region"
         aria-label="Guest reviews"

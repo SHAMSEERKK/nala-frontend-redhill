@@ -53,16 +53,26 @@ export default function Gallery() {
     <section id="gallery" aria-labelledby="gallery-title" className="bg-background">
       <div className="container-fill py-section">
         <div className="text-center">
-          <p className="text-11 font-medium tracking-widest text-gold uppercase">Gallery</p>
+          <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">
+            Gallery
+          </p>
           {/* type follows the other section headings */}
-          <h2 id="gallery-title" className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
+          <h2
+            data-reveal="lines"
+            id="gallery-title"
+            className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
+          >
             An evening at NALA
           </h2>
         </div>
 
         <div className="mt-10 grid grid-flow-row-dense auto-rows-[11rem] grid-cols-2 gap-3 sm:mt-12 sm:auto-rows-[15rem] sm:gap-4 lg:auto-rows-[17rem] lg:grid-cols-4">
           {photos.map((photo) => (
-            <figure key={photo.src} className={`group relative overflow-hidden bg-surface ${photo.className}`}>
+            <figure
+              key={photo.src}
+              data-reveal="image"
+              className={`group relative overflow-hidden bg-surface ${photo.className}`}
+            >
               <Image
                 src={photo.src}
                 alt={photo.alt}

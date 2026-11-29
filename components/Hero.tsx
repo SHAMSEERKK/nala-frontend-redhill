@@ -69,21 +69,24 @@ export default function Hero() {
       <div className="container-fill relative z-20 pt-[calc(var(--spacing-header)+2.5rem)] sm:pt-[calc(var(--spacing-header)+4rem)] lg:flex lg:h-full lg:items-center lg:pt-0">
         <div className="max-w-[34rem] lg:max-w-[36rem]">
           {/* gold on forest-deep is 4.6:1, enough for small text */}
-          <p className="mb-2 text-11 leading-none font-medium tracking-widest text-gold uppercase">
+          <p data-reveal="rise" className="mb-2 text-11 leading-none font-medium tracking-widest text-gold uppercase">
             Royal Indian Cuisine
           </p>
-          <h1 className="text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
+          <h1
+            data-reveal="lines"
+            className="text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
+          >
             Legacy you can taste,
             <br />
             from the kitchen of a king
           </h1>
           {/* non-breaking spaces keep each em dash off the start of a line */}
-          <p className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
+          <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
             Rooted in the legend of King Nala&nbsp;— warrior, master chef and symbol of divine hospitality&nbsp;—
             NALA brings royal Indian cuisine to the modern table.
           </p>
           {/* the site's standard buttons: solid gold, then gold outline */}
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div data-reveal="rise" className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href="/menu"
               className="group flex h-11 items-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4"

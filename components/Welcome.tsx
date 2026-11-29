@@ -17,18 +17,22 @@ export default function Welcome() {
             viewBox="0 0 300 400"
             preserveAspectRatio="none"
             aria-hidden
+            data-reveal-outline
             className="absolute -top-3 -left-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] overflow-visible text-gold"
           >
             <path d={archPath} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
           </svg>
-          <div className="relative aspect-3/4 bg-surface [clip-path:url(#welcome-arch)]">
-            <Image
-              src="/images/the-long-oak-table-laid-for-dinner-by-candlelight.jpg"
-              alt="A long oak table laid for dinner by candlelight"
-              fill
-              sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 92vw"
-              className="object-cover"
-            />
+          {/* the reveal sits on a plain wrapper, since the arch clips the photo itself */}
+          <div data-reveal="image">
+            <div className="relative aspect-3/4 bg-surface [clip-path:url(#welcome-arch)]">
+              <Image
+                src="/images/the-long-oak-table-laid-for-dinner-by-candlelight.jpg"
+                alt="A long oak table laid for dinner by candlelight"
+                fill
+                sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 92vw"
+                className="object-cover"
+              />
+            </div>
           </div>
           <svg aria-hidden className="absolute size-0">
             <clipPath id="welcome-arch" clipPathUnits="objectBoundingBox">
@@ -38,24 +42,27 @@ export default function Welcome() {
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7">
-          <p className="text-11 font-medium tracking-widest text-gold uppercase">Welcome to NALA</p>
+          <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">Welcome to NALA</p>
           {/* type, spacing and buttons follow the hero */}
-          <h2 className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
+          <h2
+            data-reveal="lines"
+            className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
+          >
             Spices ground at dawn.
             <br />
             Dinner when the dal is&nbsp;ready.
           </h2>
           <div className="mt-4 max-w-[27rem] space-y-4 text-16 leading-[1.5] text-pretty text-sand">
-            <p>
+            <p data-reveal="lines">
               In India, food cooked to perfection is still called <em className="text-white">nala&nbsp;paakam</em>
               &nbsp;— cooking worthy of King Nala himself. We took his name as a promise.
             </p>
-            <p>
+            <p data-reveal="lines">
               So we cook the slow way: recipes from India&rsquo;s royal kitchens, a tandoor lit hours before service,
               and gravies given all the time they need. Come hungry, and stay a while.
             </p>
           </div>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div data-reveal="rise" className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href="/about"
               className="group flex h-11 items-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4"

@@ -40,8 +40,14 @@ export default function Testimonials() {
         <TestimonialSlider
           heading={
             <>
-              <p className="text-11 font-medium tracking-widest text-gold uppercase">The Guest Book</p>
-              <h2 id="reviews-title" className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
+              <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">
+                The Guest Book
+              </p>
+              <h2
+                data-reveal="lines"
+                id="reviews-title"
+                className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
+              >
                 Fit for a King
               </h2>
             </>

@@ -17,25 +17,27 @@ export default function Celebrations() {
           sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 92vw"
           className="max-w-104 lg:col-span-5 lg:max-w-none"
           imageClassName="motion-safe:animate-settle"
+          reveal
         />
 
         <div className="lg:col-span-6 lg:col-start-7">
-          <p className="text-11 font-medium tracking-widest text-gold uppercase">Celebrations</p>
+          <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">Celebrations</p>
           {/* type, spacing and buttons follow the other sections */}
           <h2
             id="celebrations-title"
+            data-reveal="lines"
             className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
           >
             Planning something
             <br />
             bigger?
           </h2>
-          <p className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
+          <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
             For a large party, or an occasion that deserves a little ceremony, tell us what you have in mind and
             we&rsquo;ll plan the evening with you.
           </p>
           {/* gold diamonds, as beside the course names on the menu preview */}
-          <ul className="mt-6 space-y-3">
+          <ul data-reveal="stagger" className="mt-6 space-y-3">
             {points.map((point) => (
               <li key={point} className="flex items-center gap-3 text-16 text-white">
                 <span aria-hidden className="size-1.5 shrink-0 rotate-45 bg-gold" />
@@ -43,7 +45,7 @@ export default function Celebrations() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div data-reveal="rise" className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#enquiry"
               className="group flex h-11 items-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4"

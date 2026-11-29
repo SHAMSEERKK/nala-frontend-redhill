@@ -98,7 +98,11 @@ export default function MenuNav({ items, children }: { items: Item[]; children?:
           </li>
         ))}
       </ul>
-      {children && <div className="mt-10 hidden lg:block">{children}</div>}
+      {children && (
+        <div data-reveal="rise" className="mt-10 hidden lg:block">
+          {children}
+        </div>
+      )}
     </nav>
   );
 }

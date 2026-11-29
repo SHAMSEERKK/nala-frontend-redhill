@@ -17,7 +17,7 @@ export default function ContactHero() {
       title={["We’d love to", "hear from you"]}
       intro="Book a table, plan a celebration or tell us how your evening was. However you get in touch, we’ll reply as soon as we can."
     >
-      <div className="px-4 py-6 text-center sm:px-6 lg:px-8 lg:py-8">
+      <div data-reveal="stagger" className="px-4 py-6 text-center sm:px-6 lg:px-8 lg:py-8">
         <address className="not-italic">
           <p className={label}>Visit Us</p>
           <p className="mt-3 text-16 leading-[1.5] text-white">

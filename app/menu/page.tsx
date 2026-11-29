@@ -46,14 +46,23 @@ export default function MenuPage() {
   return (
     <main>
       <PageCover>
-        <p className="text-11 font-medium tracking-widest text-gold uppercase">Lunch &amp; Dinner</p>
-        <h1 className="mt-3 text-white">Our Menu</h1>
-        <p className="mx-auto mt-4 max-w-100 text-16 leading-[1.5] text-pretty text-sand">
+        <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">
+          Lunch &amp; Dinner
+        </p>
+        <h1 data-reveal="lines" className="mt-3 text-white">
+          Our Menu
+        </h1>
+        <p data-reveal="lines" className="mx-auto mt-4 max-w-100 text-16 leading-[1.5] text-pretty text-sand">
           From the Kerala coast to the clay oven: curries, biryanis, dosas and tandoori, with the pub classics
           reimagined along the way.
         </p>
-        <p className="mt-4 text-14 text-balance text-sand">{details.hours}</p>
-        <div className="mt-6 flex items-center justify-center gap-6 border-t border-border pt-5 text-12 text-sand">
+        <p data-reveal="rise" className="mt-4 text-14 text-balance text-sand">
+          {details.hours}
+        </p>
+        <div
+          data-reveal="rise"
+          className="mt-6 flex items-center justify-center gap-6 border-t border-border pt-5 text-12 text-sand"
+        >
           <span className="flex items-center gap-2">
             <Chilli className="size-3 text-gold" />
             Spiced
@@ -105,17 +114,25 @@ export default function MenuPage() {
               >
                 <div className="flex items-end justify-between gap-6 pb-6">
                   <div>
-                    <p className="text-11 font-medium tracking-widest text-gold tabular-nums">{pad(i + 1)}</p>
+                    <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold tabular-nums">
+                      {pad(i + 1)}
+                    </p>
                     <h2
                       id={`${course.id}-name`}
+                      data-reveal="lines"
                       className="mt-3 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-36"
                     >
                       {course.name}
                     </h2>
                   </div>
-                  {sketch && <Image src={sketch} alt="" className="h-20 w-auto shrink-0 opacity-75 sm:h-28" />}
+                  {/* the wrapper fades in, so the drawing keeps its own softened opacity */}
+                  {sketch && (
+                    <div data-reveal="rise" className="shrink-0">
+                      <Image src={sketch} alt="" className="h-20 w-auto shrink-0 opacity-75 sm:h-28" />
+                    </div>
+                  )}
                 </div>
-                <ul className="grid lg:grid-cols-2 lg:gap-x-12">
+                <ul data-reveal="stagger" className="grid lg:grid-cols-2 lg:gap-x-12">
                   {course.dishes.map((dish) => (
                     <MenuDish key={dish.name} dish={dish} />
                   ))}
@@ -126,12 +143,16 @@ export default function MenuPage() {
 
           <aside className="relative mt-20 border border-gold/40 px-6 py-8 text-center sm:px-12 sm:py-10">
             <RoyalFrame />
-            <p className="text-11 font-medium tracking-widest text-gold uppercase">Allergens</p>
-            <p className="mx-auto mt-3 max-w-xl text-16 leading-[1.5] text-pretty text-sand">
+            <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">
+              Allergens
+            </p>
+            <p data-reveal="lines" className="mx-auto mt-3 max-w-xl text-16 leading-[1.5] text-pretty text-sand">
               For allergen information, please speak to your server. We take every care, but some dishes may contain
               traces of allergens or nuts, and alcohol may be present in certain dishes.
             </p>
-            <p className="mt-3 text-14 text-white">All prices include VAT.</p>
+            <p data-reveal="rise" className="mt-3 text-14 text-white">
+              All prices include VAT.
+            </p>
           </aside>
         </div>
       </div>

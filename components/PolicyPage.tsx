@@ -29,16 +29,23 @@ export default function PolicyPage({ href, title, updated, intro, children }: Po
         </div>
         <div className="relative container-fill pt-[calc(var(--spacing-header)+var(--spacing-section))] pb-12 sm:pb-16">
           <div className="max-w-160">
-            <p className="text-11 font-medium tracking-widest text-gold uppercase">Policies</p>
-            <h1 className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">{title}</h1>
-            <div className={`mt-4 text-16 leading-[1.5] text-pretty text-sand ${prose}`}>{intro}</div>
-            <p className="mt-6 text-14 text-sand/70">Last updated {updated}</p>
+            <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">Policies</p>
+            <h1
+              data-reveal="lines"
+              className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
+            >
+              {title}
+            </h1>
+            <div data-reveal="rise" className={`mt-4 text-16 leading-[1.5] text-pretty text-sand ${prose}`}>
+              {intro}
+            </div>
+            <p data-reveal="rise" className="mt-6 text-14 text-sand/70">Last updated {updated}</p>
           </div>
         </div>
       </section>
 
       <div className="container-fill grid gap-10 pb-section lg:grid-cols-12 lg:gap-x-10">
-        <nav aria-label="Policies" className="lg:col-span-3">
+        <nav aria-label="Policies" data-reveal="rise" className="lg:col-span-3">
           <div className="border-t border-gold/20 pt-6 lg:sticky lg:top-[calc(var(--spacing-header-compact)+2rem)]">
             <p className="text-11 font-medium tracking-widest text-sand/70 uppercase">All policies</p>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 lg:flex-col">
@@ -69,7 +76,12 @@ export default function PolicyPage({ href, title, updated, intro, children }: Po
 
 export function PolicySection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-[calc(var(--spacing-header-compact)+2rem)]">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      data-reveal="rise"
+      className="scroll-mt-[calc(var(--spacing-header-compact)+2rem)]"
+    >
       <h2 id={`${id}-title`} className="text-20 tracking-normal text-white sm:text-24">
         {title}
       </h2>

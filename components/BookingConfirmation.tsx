@@ -67,7 +67,7 @@ export default function BookingConfirmation() {
         </>
       }
     >
-      <p className="mt-6 text-14 text-pretty text-sand">
+      <p data-reveal="rise" className="mt-6 text-14 text-pretty text-sand">
         Need to change anything? Call us on <CallUs />.
       </p>
     </Confirmation>

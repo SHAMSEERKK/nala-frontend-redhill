@@ -32,18 +32,22 @@ export default function MenuPreview() {
               viewBox="0 0 300 400"
               preserveAspectRatio="none"
               aria-hidden
+              data-reveal-outline
               className="absolute -top-3 -left-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] overflow-visible text-gold"
             >
               <path d={menuArchPath} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
             </svg>
-            <div className="relative aspect-3/4 bg-surface [clip-path:url(#menu-arch)]">
-              <Image
-                src="/images/the-dining-room-in-the-evening-tables-laid-by-a-tall-sash-wi.jpg"
-                alt="A table laid for dinner by candlelight beside a tall window"
-                fill
-                sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 92vw"
-                className="object-cover object-[42%_50%] motion-safe:animate-settle"
-              />
+            {/* the photo opens inside its gold outline; the wrapper keeps the reveal's mask off the arch clip */}
+            <div data-reveal="image" className="overflow-hidden">
+              <div className="relative aspect-3/4 bg-surface [clip-path:url(#menu-arch)]">
+                <Image
+                  src="/images/the-dining-room-in-the-evening-tables-laid-by-a-tall-sash-wi.jpg"
+                  alt="A table laid for dinner by candlelight beside a tall window"
+                  fill
+                  sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 92vw"
+                  className="object-cover object-[42%_50%] motion-safe:animate-settle"
+                />
+              </div>
             </div>
             <svg aria-hidden className="absolute size-0">
               <clipPath id="menu-arch" clipPathUnits="objectBoundingBox">
@@ -54,27 +58,33 @@ export default function MenuPreview() {
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7">
-          <p className="text-11 font-medium tracking-widest text-gold uppercase">On Tonight</p>
+          <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">On Tonight</p>
           {/* type, spacing and buttons follow the hero */}
-          <h2 className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
+          <h2
+            data-reveal="lines"
+            className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
+          >
             Dinner is served
           </h2>
-          <p className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
+          <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
             À la carte, from the Malabar coast to the tandoor. Here is a taste; the full menu adds biryanis, dosas and
             the pub classics, reimagined.
           </p>
-          <p className="mt-4 text-14 text-sand">
+          <p data-reveal="rise" className="mt-4 text-14 text-sand">
             {details.days}, {details.dinner}
           </p>
 
           {courses.map((course) => (
             <div key={course.name} className="mt-14 sm:mt-16">
-              <h3 className="flex items-center gap-3 font-sans text-11 font-medium tracking-widest text-gold uppercase">
+              <h3
+                data-reveal="rise"
+                className="flex items-center gap-3 font-sans text-11 font-medium tracking-widest text-gold uppercase"
+              >
                 <span aria-hidden className="size-1.5 rotate-45 bg-gold" />
                 {course.name}
               </h3>
-              <p className="mt-3 text-16 leading-[1.5] text-pretty text-sand">{course.note}</p>
-              <ul className="mt-6">
+              <p data-reveal="lines" className="mt-3 text-16 leading-[1.5] text-pretty text-sand">{course.note}</p>
+              <ul data-reveal="stagger" className="mt-6">
                 {course.dishes.map((item) => (
                   <MenuDish key={item.name} dish={item} level={4} />
                 ))}
@@ -82,7 +92,7 @@ export default function MenuPreview() {
             </div>
           ))}
 
-          <div className="mt-6 flex">
+          <div data-reveal="rise" className="mt-6 flex">
             {/* sharp gold button, as on the booking form */}
             <Link
               href="/menu"

@@ -62,13 +62,13 @@ export default function MessageConfirmation() {
         </>
       }
     >
-      <div className="mt-6 text-left">
+      <div data-reveal="rise" className="mt-6 text-left">
         <p className="text-11 font-medium tracking-widest text-sand/70 uppercase">Your message</p>
         <blockquote className="mt-3 border-l border-gold/40 pl-4 text-16 leading-[1.5] text-pretty break-words whitespace-pre-line text-sand">
           {message.message}
         </blockquote>
       </div>
-      <p className="mt-6 text-14 text-pretty text-sand">
+      <p data-reveal="rise" className="mt-6 text-14 text-pretty text-sand">
         If it&rsquo;s urgent, call us on <CallUs />.
       </p>
     </Confirmation>

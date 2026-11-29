@@ -29,12 +29,17 @@ export default function PageHero({ page, title, intro, children }: PageHeroProps
         <div className="sm:col-span-6">
           <Breadcrumb page={page} />
           {/* the section heading size, a step smaller on tablet, in the half-width column */}
-          <h1 className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-32 lg:text-40">
+          <h1
+            data-reveal="lines"
+            className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-32 lg:text-40"
+          >
             {title[0]}
             <br />
             {title[1]}
           </h1>
-          <p className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">{intro}</p>
+          <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
+            {intro}
+          </p>
         </div>
 
         <CrownFrame className="sm:col-span-6 lg:col-span-5 lg:col-start-8">{children}</CrownFrame>

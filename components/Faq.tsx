@@ -62,15 +62,16 @@ export default function Faq() {
         <div className="mx-auto max-w-240">
           <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
             <div>
-              <p className="text-11 font-medium tracking-widest text-gold uppercase">Good to know</p>
+              <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">Good to know</p>
               <h2
                 id="faq-title"
+                data-reveal="lines"
                 className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
               >
                 Questions, answered
               </h2>
             </div>
-            <p className="mt-4 max-w-88 text-16 leading-[1.5] text-pretty text-sand lg:mt-0">
+            <p data-reveal="rise" className="mt-4 max-w-88 text-16 leading-[1.5] text-pretty text-sand lg:mt-0">
               Can&rsquo;t find what you&rsquo;re looking for? Call us on{" "}
               <a href={`tel:${details.phone.replaceAll(" ", "")}`} className={contactLink}>
                 {details.phone}
@@ -84,7 +85,7 @@ export default function Faq() {
           </div>
 
           {/* Native disclosure: keyboard and screen-reader support built in; sharing a name opens one answer at a time. */}
-          <div className="mt-8 border-b border-gold/20 sm:mt-10">
+          <div data-reveal="stagger" className="mt-8 border-b border-gold/20 sm:mt-10">
             {faqs.map(({ question, answer }, i) => (
               <details key={question} name="faq" open={i === 0} className="group border-t border-gold/20">
                 <summary className="flex cursor-pointer list-none items-center gap-4 py-5 text-white outline-gold transition-colors duration-150 ease-brand hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">

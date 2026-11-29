@@ -38,17 +38,22 @@ export default function FooterCta() {
       <div className="relative container-fill">
         <div className="grid gap-10 border-b border-border/20 py-section lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-5 lg:self-center">
-            <p className="text-11 font-medium tracking-widest text-gold uppercase">Book a Table</p>
+            <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold uppercase">
+              Book a Table
+            </p>
             {/* the site's h3 step (24 / 28 / 32): a closing band, quieter than the 40px section headings */}
-            <h2 className="mt-3 text-24 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-28 lg:text-32">
+            <h2
+              data-reveal="lines"
+              className="mt-3 text-24 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-28 lg:text-32"
+            >
               Join us at the king’s table
             </h2>
-            <p className="mt-3 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
+            <p data-reveal="lines" className="mt-3 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
               Book online, or call us and we’ll find you a table.
             </p>
 
             {/* the site's standard buttons: solid gold, then gold outline */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div data-reveal="rise" className="mt-6 flex flex-wrap items-center gap-3">
               <BookingButton
                 className="group flex h-11 items-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4"
               >
@@ -79,7 +84,7 @@ export default function FooterCta() {
             <MaceRule />
           </div>
 
-          <dl className="lg:col-span-6">
+          <dl data-reveal="stagger" className="lg:col-span-6">
             {rows.map((row) => (
               <div
                 key={row.label}

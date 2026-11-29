@@ -46,7 +46,7 @@ export default function Footer() {
 
       <div className="relative container-fill pt-section pb-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-12 lg:gap-x-10">
-          <div className="col-span-2 sm:col-span-3 lg:col-span-4">
+          <div data-reveal="rise" className="col-span-2 sm:col-span-3 lg:col-span-4">
             <Link href="/" className="inline-block text-gold" aria-label="NALA home">
               <Logo className="h-16 w-auto sm:h-20" />
             </Link>
@@ -57,7 +57,12 @@ export default function Footer() {
           </div>
 
           {columns.map((column, i) => (
-            <nav key={column.title} aria-label={column.title} className={i === 0 ? "lg:col-span-2 lg:col-start-6" : "lg:col-span-2"}>
+            <nav
+              key={column.title}
+              aria-label={column.title}
+              data-reveal="rise"
+              className={i === 0 ? "lg:col-span-2 lg:col-start-6" : "lg:col-span-2"}
+            >
               <h2 className={label}>{column.title}</h2>
               <ul className="mt-5 space-y-3">
                 {column.links.map((item) => (
@@ -75,7 +80,7 @@ export default function Footer() {
             </nav>
           ))}
 
-          <div className="col-span-2 sm:col-span-1 lg:col-span-3 lg:col-start-10">
+          <div data-reveal="rise" className="col-span-2 sm:col-span-1 lg:col-span-3 lg:col-start-10">
             <h2 className={label}>Find Us</h2>
             <address className="mt-5 space-y-3 not-italic">
               <p>
@@ -96,7 +101,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-14 text-sand/70 sm:mt-16 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div
+          data-reveal="rise"
+          className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-14 text-sand/70 sm:mt-16 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
+        >
           <p>
             &copy; <Year /> NALA
           </p>
