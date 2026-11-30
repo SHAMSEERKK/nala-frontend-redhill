@@ -72,6 +72,14 @@ export default function OrderCategories({ items }: { items: OrderCategory[] }) {
     if (!target) return;
     event.preventDefault();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // what the jump scrolls past shows without animating; only the destination reveals (RevealController)
+    const root = document.documentElement;
+    root.dataset.revealJump = id;
+    const landed = () => {
+      if (root.dataset.revealJump === id) delete root.dataset.revealJump;
+    };
+    window.addEventListener("scrollend", landed, { once: true });
+    setTimeout(landed, 2000);
     target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
     // keyboard focus moves on to the category, as following a link to it would (its heading takes focus)

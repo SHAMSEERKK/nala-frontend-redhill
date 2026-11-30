@@ -9,6 +9,7 @@ import { currency } from "./menu-data";
 import OrderCategories from "./OrderCategories";
 import { orderCourses, orderSettings, type OrderItem } from "./order-data";
 import OrderDish, { DishArch, type OrderDishData } from "./OrderDish";
+import { useRevealReady } from "./RevealController";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : word.endsWith("sh") ? "es" : "s"}`;
@@ -50,7 +51,16 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
   const [announcement, setAnnouncement] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
   const filtered = useRef(false);
+  // once the guest searches or filters, dishes that come back just fade up rather than replaying the reveal
+  const [refined, setRefined] = useState(false);
   const id = useId();
+  // the page's reveals wait for this component to commit (data-reveal-wait on its <main>)
+  useRevealReady();
+
+  const refine = () => {
+    filtered.current = true;
+    setRefined(true);
+  };
 
   const words = normalise(query).split(/\s+/).filter(Boolean);
   const filtering = words.length > 0 || vegOnly;
@@ -88,7 +98,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
   const add = (item: OrderItem) => addToCart(item.key);
 
   const clearAll = () => {
-    filtered.current = true;
+    refine();
     setQuery("");
     setVegOnly(false);
     searchRef.current?.focus();
@@ -142,7 +152,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
           </div>
 
           {/* search and the vegetarian filter */}
-          <div data-reveal="rise" className="mt-6 lg:mt-0 lg:w-104 lg:shrink-0">
+          <div data-reveal="rise" data-reveal-own className="mt-6 lg:mt-0 lg:w-104 lg:shrink-0">
             <div className="flex gap-2 sm:gap-3">
               <div className="relative min-w-0 flex-1">
                 <label htmlFor={`${id}-search`} className="sr-only">
@@ -166,7 +176,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
                   type="search"
                   value={query}
                   onChange={(e) => {
-                    filtered.current = true;
+                    refine();
                     setQuery(e.target.value);
                   }}
                   placeholder="Search dishes"
@@ -194,7 +204,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
                 type="button"
                 aria-pressed={vegOnly}
                 onClick={() => {
-                  filtered.current = true;
+                  refine();
                   setVegOnly(!vegOnly);
                 }}
                 className="group flex h-11 shrink-0 cursor-pointer items-center gap-2.5 border border-white/20 bg-forest-night/40 px-4 text-14 text-white outline-gold transition-colors duration-150 ease-brand hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-forest-night sm:px-5"
@@ -269,7 +279,9 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
                       {course.name}
                     </h2>
                   </div>
-                  <p className="shrink-0 pb-1 text-14 text-sand tabular-nums">{plural(course.shown.length, "dish")}</p>
+                  <p data-reveal="rise" className="shrink-0 pb-1 text-14 text-sand tabular-nums">
+                    {plural(course.shown.length, "dish")}
+                  </p>
                   {/* the gold rule under the heading, drawn from the left as the category comes into view */}
                   <span data-reveal="rule" aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gold/20" />
                 </div>
@@ -282,6 +294,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
                       onAdd={add}
                       // the first rows are in view as the page opens
                       eager={i < 2 && index < 4}
+                      refined={refined}
                     />
                   ))}
                 </ul>

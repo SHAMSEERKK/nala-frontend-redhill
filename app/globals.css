@@ -253,7 +253,12 @@
    in, but only when scripts run and motion is welcome; otherwise they simply show. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   @layer base {
-    [data-reveal]:not([data-revealed]),
+    /* transparent rather than hidden, so content still takes focus, is read out and is found by
+       find-in-page before it reveals (focusing it reveals it at once) */
+    [data-reveal]:not([data-revealed]) {
+      opacity: 0;
+    }
+    /* decorative: hidden until drawn */
     [data-reveal-outline]:not([data-revealed]),
     [data-wheel-intro]:not([data-revealed]) {
       visibility: hidden;

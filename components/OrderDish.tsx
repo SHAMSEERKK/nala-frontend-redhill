@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Chilli } from "./MenuDish";
 import { currency } from "./menu-data";
 import { itemLabel, type OrderItem, type orderCourses } from "./order-data";
@@ -104,17 +104,23 @@ export default function OrderDish({
   quantityOf,
   onAdd,
   eager = false,
+  refined = false,
 }: {
   dish: OrderDishData;
   quantityOf: (key: string) => number;
   onAdd: (item: OrderItem) => void;
   eager?: boolean;
+  /** the guest has searched or filtered: a card shown from now on just fades up (see RevealController) */
+  refined?: boolean;
 }) {
   const inCart = dish.items.some((item) => quantityOf(item.key) > 0);
+  // fixed when the card mounts, so cards already on the page keep their full reveal
+  const [quick] = useState(refined);
 
   return (
     <li
       data-reveal="card"
+      data-reveal-quick={quick ? "" : undefined}
       data-in-cart={inCart ? "" : undefined}
       className="group/dish relative flex flex-col border border-gold/20 bg-forest-night/40 p-4 transition-colors duration-150 ease-brand hover:border-gold/50 data-in-cart:border-gold/60 lg:p-5"
     >
