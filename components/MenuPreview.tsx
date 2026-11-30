@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { outlineButton } from "./Confirmation";
 import MenuDish from "./MenuDish";
 import { dish } from "./menu-data";
 import { menuArchPath } from "./pattern-paths";
@@ -92,8 +93,8 @@ export default function MenuPreview() {
             </div>
           ))}
 
-          <div data-reveal="rise" className="mt-6 flex">
-            {/* sharp gold button, as on the booking form */}
+          <div data-reveal="rise" className="mt-6 flex flex-wrap items-center gap-3">
+            {/* the site's standard buttons: solid gold, then gold outline */}
             <Link
               href="/menu"
               className="group flex h-11 items-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -111,6 +112,9 @@ export default function MenuPreview() {
               >
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
+            </Link>
+            <Link href="/order" className={outlineButton}>
+              Order Online
             </Link>
           </div>
         </div>

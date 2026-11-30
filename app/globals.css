@@ -240,9 +240,11 @@
 }
 
 /* Long text runs under the transparent header and into the nav, so on text pages (the policies,
-   whose <main> carries data-text-page) the header fills in with the page colour once scrolled. */
+   whose <main> carries data-text-page) the header fills in with the page colour once scrolled.
+   Pages already visited stay in the document, hidden by React's Activity with an inline
+   display: none, so only the <main> on show counts. */
 @layer base {
-  body:has(main[data-text-page]) header[data-scrolled] {
+  body:has(main[data-text-page]:not([style*="display: none"])) header[data-scrolled] {
     background-color: var(--color-background);
   }
 }

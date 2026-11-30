@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Yeseva_One } from "next/font/google";
 import BookingDialog from "@/components/BookingDialog";
+import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import FooterCta from "@/components/FooterCta";
 import Header from "@/components/Header";
@@ -49,11 +50,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-GB" className={`${yeseva.variable} ${geist.variable}`}>
       <body>
+        {/* both dialogs reach the header and every page; the cart's floating bar follows the footer */}
         <BookingDialog>
-          <Header />
-          {children}
-          <FooterCta />
-          <Footer />
+          <CartDrawer>
+            <Header />
+            {children}
+            <FooterCta />
+            <Footer />
+          </CartDrawer>
         </BookingDialog>
         <RevealController />
       </body>

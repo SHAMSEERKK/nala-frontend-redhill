@@ -10,6 +10,8 @@ const columns = [
     title: "Dine",
     links: [
       { href: "/menu", label: "Menu" },
+      // orderPath, written out: order-data.ts brings in a client hook, which this server component can't import
+      { href: "/order", label: "Order Online" },
       { href: "/#reserve", label: "Reserve a Table", booking: true },
     ],
   },

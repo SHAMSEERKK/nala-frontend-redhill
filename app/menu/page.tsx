@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import BookingButton from "@/components/BookingButton";
+import { outlineButton } from "@/components/Confirmation";
 import MenuDish, { Chilli } from "@/components/MenuDish";
 import MenuNav from "@/components/MenuNav";
 import PageCover from "@/components/PageCover";
@@ -59,6 +61,12 @@ export default function MenuPage() {
         <p data-reveal="rise" className="mt-4 text-14 text-balance text-sand">
           {details.hours}
         </p>
+        <div data-reveal="rise" className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+          <p className="text-14 text-sand">Prefer to eat at home?</p>
+          <Link href="/order" className={outlineButton}>
+            Order Online
+          </Link>
+        </div>
         <div
           data-reveal="rise"
           className="mt-6 flex items-center justify-center gap-6 border-t border-border pt-5 text-12 text-sand"
@@ -83,22 +91,27 @@ export default function MenuPage() {
 
       <div className="container-fill pb-section lg:grid lg:grid-cols-12 lg:gap-x-10">
         <MenuNav items={menu.map((course) => ({ id: course.id, label: course.short ?? course.name }))}>
-          {/* sharp gold button, as across the site */}
-          <BookingButton className="group flex h-11 items-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4">
-            Reserve a Table
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden
-              className="size-4 transition-transform duration-150 ease-brand group-hover:translate-x-0.5"
-            >
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </BookingButton>
+          {/* the site's standard buttons, sharp: solid gold, then gold outline, at one width */}
+          <div className="grid w-max gap-3">
+            <BookingButton className="group flex h-11 items-center justify-center gap-3 bg-gold px-7 text-12 font-medium tracking-widest whitespace-nowrap text-forest-night uppercase outline-gold transition-colors duration-150 ease-brand hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-4">
+              Reserve a Table
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="size-4 transition-transform duration-150 ease-brand group-hover:translate-x-0.5"
+              >
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </BookingButton>
+            <Link href="/order" className={`justify-center ${outlineButton}`}>
+              Order Online
+            </Link>
+          </div>
         </MenuNav>
 
         <div className="lg:col-span-9">
