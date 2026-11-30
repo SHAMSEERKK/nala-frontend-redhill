@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 // The dishes run under the header as the page scrolls, so the header fills in with the page colour then,
-// as on the text pages (data-text-page).
+// as on the text pages (data-text-page). Its animations play briskly: it's a page to use, not linger on.
 export default function OrderPage() {
   return (
-    <main data-text-page>
+    <main data-text-page data-reveal-pace="brisk">
       <OrderMenu>
         <aside className="relative border border-gold/40 px-6 py-8 text-center sm:px-12 sm:py-10">
           <RoyalFrame />

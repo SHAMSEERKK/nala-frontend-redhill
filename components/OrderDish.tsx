@@ -69,7 +69,7 @@ function ItemAction({
           itemKey={item.key}
           quantity={quantity}
           label={label}
-          className="bg-forest-night transition-opacity duration-300 ease-brand starting:opacity-0"
+          className="bg-forest-night transition-[opacity,scale] duration-300 ease-brand starting:opacity-0 motion-safe:starting:scale-90"
         />
       ) : (
         <button
@@ -114,6 +114,7 @@ export default function OrderDish({
 
   return (
     <li
+      data-reveal="card"
       data-in-cart={inCart ? "" : undefined}
       className="group/dish relative flex flex-col border border-gold/20 bg-forest-night/40 p-4 transition-colors duration-150 ease-brand hover:border-gold/50 data-in-cart:border-gold/60 lg:p-5"
     >
@@ -121,7 +122,7 @@ export default function OrderDish({
       {inCart && (
         <span
           aria-hidden
-          className="absolute -top-1 -right-1 size-2 rotate-45 bg-gold transition-opacity duration-300 ease-brand starting:opacity-0"
+          className="absolute -top-1 -right-1 size-2 rotate-45 bg-gold transition-[opacity,scale] duration-300 ease-brand starting:opacity-0 motion-safe:starting:scale-0"
         />
       )}
 
@@ -156,12 +157,13 @@ export default function OrderDish({
             viewBox="0 0 300 400"
             preserveAspectRatio="none"
             aria-hidden
+            data-card-outline
             className="absolute -top-1.5 -left-1.5 h-[calc(100%+0.75rem)] w-[calc(100%+0.75rem)] overflow-visible text-gold/60 transition-colors duration-150 ease-brand group-hover/dish:text-gold lg:-top-2 lg:-left-2 lg:h-[calc(100%+1rem)] lg:w-[calc(100%+1rem)]"
           >
             <path d={archPath} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
           </svg>
           {/* overflow-hidden as well as the clip, so a zoomed photo can't widen the page */}
-          <div className="relative aspect-4/5 overflow-hidden bg-surface [clip-path:url(#order-dish-arch)]">
+          <div data-card-photo className="relative aspect-4/5 overflow-hidden bg-surface [clip-path:url(#order-dish-arch)]">
             <div className="absolute inset-0 transition-[scale] duration-700 ease-brand motion-safe:group-hover/dish:scale-105">
               {/* placeholder photo (see order-data); named for the dish, as it stands in for its picture */}
               <Image

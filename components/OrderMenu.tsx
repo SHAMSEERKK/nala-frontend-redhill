@@ -110,17 +110,19 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
         </div>
         <div className="relative container-fill pt-[calc(var(--spacing-header)+1.5rem)] pb-8 sm:pt-[calc(var(--spacing-header)+2rem)] sm:pb-10 lg:flex lg:items-end lg:justify-between lg:gap-16">
           <div className="max-w-140">
-            <p className={label}>Delivery</p>
-            <h1 className="mt-3 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
+            <p data-reveal="rise" className={label}>
+              Delivery
+            </p>
+            <h1 data-reveal="lines" className="mt-3 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
               Order Online
             </h1>
             {/* placeholder — the fee, minimum and payment come from orderSettings, to confirm with NALA */}
-            <p className="mt-3 text-16 leading-[1.5] text-pretty text-sand">
+            <p data-reveal="lines" className="mt-3 text-16 leading-[1.5] text-pretty text-sand">
               The whole menu, cooked to order and brought to your door. Delivery is{" "}
               {amount(orderSettings.deliveryFee)} on orders of {amount(orderSettings.deliveryMinimum)} or more.{" "}
               {orderSettings.payment}
             </p>
-            <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-12 text-sand">
+            <p data-reveal="rise" className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-12 text-sand">
               <span className="flex items-center gap-2">
                 <Chilli className="size-3 text-gold" />
                 Spiced
@@ -140,7 +142,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
           </div>
 
           {/* search and the vegetarian filter */}
-          <div className="mt-6 lg:mt-0 lg:w-104 lg:shrink-0">
+          <div data-reveal="rise" className="mt-6 lg:mt-0 lg:w-104 lg:shrink-0">
             <div className="flex gap-2 sm:gap-3">
               <div className="relative min-w-0 flex-1">
                 <label htmlFor={`${id}-search`} className="sr-only">
@@ -252,12 +254,15 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
                 aria-labelledby={`${course.id}-name`}
                 className="scroll-mt-[calc(var(--spacing-header-compact)+7rem)]"
               >
-                <div className="mb-6 flex items-end justify-between gap-6 border-b border-gold/20 pb-4 sm:mb-8">
+                <div className="relative mb-6 flex items-end justify-between gap-6 pb-4 sm:mb-8">
                   <div>
-                    <p className="text-11 font-medium tracking-widest text-gold tabular-nums">{pad(i + 1)}</p>
+                    <p data-reveal="rise" className="text-11 font-medium tracking-widest text-gold tabular-nums">
+                      {pad(i + 1)}
+                    </p>
                     {/* takes focus when its category is chosen in the strip */}
                     <h2
                       id={`${course.id}-name`}
+                      data-reveal="lines"
                       tabIndex={-1}
                       className="mt-2 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white outline-none sm:text-32"
                     >
@@ -265,6 +270,8 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
                     </h2>
                   </div>
                   <p className="shrink-0 pb-1 text-14 text-sand tabular-nums">{plural(course.shown.length, "dish")}</p>
+                  {/* the gold rule under the heading, drawn from the left as the category comes into view */}
+                  <span data-reveal="rule" aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gold/20" />
                 </div>
                 <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
                   {course.shown.map((dish, index) => (

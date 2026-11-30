@@ -213,8 +213,8 @@
 @utility mask-edges {
   mask-image: radial-gradient(
     ellipse closest-side at 50% 50%,
-    transparent var(--edge-from, 55%),
     black var(--edge-to, 100%)
+    transparent var(--edge-from, 55%),
   );
 }
 

@@ -83,10 +83,25 @@ export default function OrderCategories({ items }: { items: OrderCategory[] }) {
       ref={navRef}
       aria-label="Categories"
       data-stuck={stuck ? "" : undefined}
-      className="group/strip sticky top-header-compact z-40 border-y border-gold/20 bg-background transition-[margin-bottom] duration-300 ease-brand data-stuck:mb-8 data-stuck:border-t-transparent motion-reduce:transition-none"
+      className="group/strip sticky top-header-compact z-40 bg-background transition-[margin-bottom] duration-300 ease-brand data-stuck:mb-8 motion-reduce:transition-none"
     >
+      {/* gold rules above and below, drawn in with the circles; the top one fades once stuck under the header */}
+      <span
+        data-reveal="rule"
+        data-reveal-own
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gold/20 transition-opacity duration-300 ease-brand group-data-stuck/strip:opacity-0"
+      />
+      <span
+        data-reveal="rule"
+        data-reveal-own
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gold/20"
+      />
       <ul
         ref={listRef}
+        data-reveal="stagger"
+        data-reveal-own
         className="relative flex snap-x snap-proximity scroll-px-4 gap-1 overflow-x-auto scrollbar-none px-4 mask-[linear-gradient(to_right,transparent,black_1rem,black_calc(100%-1rem),transparent)] sm:scroll-px-10 sm:px-10 lg:gap-0 lg:px-20 lg:mask-none"
       >
         {items.map((item) => (
