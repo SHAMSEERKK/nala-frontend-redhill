@@ -16,7 +16,7 @@ export default function Header() {
       />
       <div className="container-fill flex h-full items-center justify-between gap-8">
         <Link href="/" data-reveal="drop" className="text-gold" aria-label="NALA home">
-          <Logo className="h-16 w-auto transition-[height] duration-300 ease-brand group-data-scrolled:h-12 motion-reduce:transition-none sm:h-22 sm:group-data-scrolled:h-16" />
+          <Logo className="h-19 w-auto transition-[height] duration-300 ease-brand group-data-scrolled:h-15 motion-reduce:transition-none sm:h-27 sm:group-data-scrolled:h-20" />
         </Link>
         <Nav />
       </div>

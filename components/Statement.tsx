@@ -40,11 +40,11 @@ export default function Statement() {
           className="col-span-12 text-24 leading-snug tracking-tight text-pretty text-white sm:text-32 lg:text-40"
         >
           Long before NALA,{" "}
-          <Photo src="/images/tomatoes-from-the-four-acres-basil.jpg" className="object-[50%_57%]" /> there was
+          <Photo src="/images/nala-street-style-chaat-with-pomegranate.jpg" /> there was
           Nala&nbsp;— a warrior king who mastered the royal kitchen.{" "}
-          <Photo src="/images/chefs-plating-at-the-pass-under-copper-lamps.jpg" /> We cook his recipes slowly, with
+          <Photo src="/images/nala-chef-at-the-pass-wide.jpg" /> We cook his recipes slowly, with
           whole spices and patience, and serve every guest{" "}
-          <Photo src="/images/guests-at-a-candlelit-table-in-the-dim-dining-room.jpg" className="object-[50%_66%]" />{" "}
+          <Photo src="/images/nala-table-of-shared-plates.jpg" />{" "}
           like royalty.
         </h2>
 

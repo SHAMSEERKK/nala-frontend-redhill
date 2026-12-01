@@ -26,8 +26,8 @@ export default function Welcome() {
           <div data-reveal="image">
             <div className="relative aspect-3/4 bg-surface [clip-path:url(#welcome-arch)]">
               <Image
-                src="/images/the-long-oak-table-laid-for-dinner-by-candlelight.jpg"
-                alt="A long oak table laid for dinner by candlelight"
+                src="/images/nala-starters-portrait.jpg"
+                alt="Fried starters with chutneys, a burger and fries"
                 fill
                 sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 92vw"
                 className="object-cover"

@@ -3,31 +3,32 @@ import Link from "next/link";
 
 type Dish = { name: string; origin: string; description: string; image: string };
 
-// placeholder — replace with NALA's signature dishes; the photos are stand-ins from the image library
+// four starters from NALA's Redhill menu (names and descriptions as on the menu), photographed in the restaurant
 const dishes: Dish[] = [
   {
-    name: "Nalli Nihari",
-    origin: "Old Delhi",
-    description: "Lamb shank and marrow bone simmered overnight, then finished at dawn with ginger, green chilli and lime.",
-    image: "/images/hogget-autumn-greens-anchovy.jpg",
+    name: "Jhinga Til-Tala",
+    origin: "Sesame-crusted prawns",
+    description: "Jumbo king prawns marinated in a zingy ginger-garlic batter and crusted in toasted sesame seeds.",
+    image: "/images/nala-crispy-prawns-with-dips.jpg",
   },
   {
-    name: "Kaddu Dum Biryani",
-    origin: "Lucknow",
-    description: "Saffron rice, vegetables and whole spices sealed inside a roasted pumpkin and cooked slowly on dum.",
-    image: "/images/baked-squash-oakley-grain-sage.jpg",
+    name: "NALA’s 65",
+    origin: "Gunpowder spiced",
+    description: "Crispy chicken breast with gunpowder spice and a tomato-garlic chutney.",
+    image: "/images/nala-mixed-starter-platter.jpg",
   },
   {
-    name: "Meen Pollichathu",
-    origin: "Travancore",
-    description: "Whole fish rubbed with red masala and curry leaf, wrapped in banana leaf and charred over coals.",
-    image: "/images/turbot-on-the-bone-for-two.jpg",
+    name: "Devil Chicken",
+    origin: "Tangy and spicy",
+    description: "Marinated, deep-fried chicken breast and bell peppers tossed in a tangy, spicy sauce.",
+    image: "/images/nala-glazed-bowl-with-herbs.jpg",
   },
   {
-    name: "Double ka Meetha",
-    origin: "Hyderabad",
-    description: "Bread fried in ghee and soaked in saffron and cardamom milk, finished with almonds and silver leaf.",
-    image: "/images/brown-butter-tart-creme-fraiche.jpg",
+    name: "Samosa Chana Chaat",
+    origin: "Street-style chaat",
+    description:
+      "Crushed samosa and chickpea curry with mint chutney, sweet yoghurt and tamarind chutney, topped with pomegranate, onion, tomato and sev.",
+    image: "/images/nala-chaat-on-a-dark-table.jpg",
   },
 ];
 
@@ -57,13 +58,12 @@ export default function SignatureDishes() {
               data-reveal="lines"
               className="mt-4 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40"
             >
-              From four royal kitchens
+              Four favourites
               <br />
-              to your table
+              from the king’s table
             </h2>
             <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
-              Every royal court in India had a dish its cooks were famous for. These four never leave our menu, and we
-              still cook each one the way its court did.
+              Crisp, fiery and made to share: four of the starters our Redhill kitchen cooks fresh for every order.
             </p>
             <div data-reveal="rise" className="mt-7 flex">
               <Link

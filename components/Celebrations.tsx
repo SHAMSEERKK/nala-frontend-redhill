@@ -13,8 +13,8 @@ export default function Celebrations() {
         {/* placeholder photo — a stand-in from the image library */}
         <ArchPhoto
           id="celebrations-arch"
-          src="/images/the-seed-rooms-long-table-by-candlelight-beside-the-old-seed.jpg"
-          alt="A long table set by candlelight for a private dinner"
+          src="/images/nala-feast-beneath-the-arch.jpg"
+          alt="A table laid for a celebration, plates of food to share"
           sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 92vw"
           className="max-w-104 lg:col-span-5 lg:max-w-none"
           imageClassName="motion-safe:animate-settle"

@@ -2,28 +2,28 @@ import ArchPhoto from "./ArchPhoto";
 
 type Pillar = { title: string; body: string; image: string; imageClassName?: string };
 
-// placeholder copy to confirm with NALA; the photos are stand-ins from the image library
+// placeholder copy to confirm with NALA; the photos are from NALA's Redhill shoot
 const pillars: Pillar[] = [
   {
     title: "Spices ground at dawn",
     body: "Nothing comes from a jar. Whole spices are toasted and ground every morning, so each masala starts fresh.",
-    image: "/images/the-seed-merchants-drawers-along-the-back-wall-of-the-dining.jpg",
+    image: "/images/nala-chef-finishing-plates.jpg",
   },
   {
     title: "The day’s best produce",
     body: "Vegetables, meat and fish arrive each morning, and the kitchen cooks with whatever is best that day.",
-    image: "/images/a-crate-of-just-delivered-beetroot-radishes-and-cauliflower.jpg",
+    image: "/images/nala-host-laying-the-table.jpg",
   },
   {
     title: "All the time it needs",
     body: "Dals simmer overnight and the tandoor is lit hours before service. Nothing leaves the kitchen until it’s ready.",
-    image: "/images/mussels-cider-sea-beet.jpg",
+    image: "/images/nala-burger-and-fries-side.jpg",
     imageClassName: "object-[50%_55%]",
   },
   {
     title: "Recipes from royal courts",
     body: "From Lucknow’s slow dum to the spice coast of Malabar, every dish follows the kitchen of a royal court.",
-    image: "/images/cracked-grain-brown-butter-herbs.jpg",
+    image: "/images/nala-table-set-with-water-and-chaat.jpg",
   },
 ];
 

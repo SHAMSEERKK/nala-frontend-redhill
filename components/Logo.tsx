@@ -1,7 +1,7 @@
-import { emblemPaths, rulePaths, viewBoxes, wordmarkPaths } from "./logo-paths";
+import { bylinePaths, emblemPaths, rulePaths, viewBoxes, wordmarkPaths } from "./logo-paths";
 
 type LogoProps = {
-  /** full: horseman + rule + wordmark, emblem: horseman only, wordmark: "NALA" only */
+  /** full: horseman + rule + wordmark + "By JOSHUA TREE", emblem: horseman only, wordmark: "NALA" only */
   variant?: keyof typeof viewBoxes;
   className?: string;
 };
@@ -15,7 +15,7 @@ export default function Logo({ variant = "full", className }: LogoProps) {
       viewBox={viewBoxes[variant]}
       fill="currentColor"
       role="img"
-      aria-label="NALA"
+      aria-label={variant === "full" ? "NALA by Joshua Tree" : "NALA"}
       className={className}
     >
       {showEmblem && emblemPaths.map((d, i) => <path key={i} d={d} />)}
@@ -27,6 +27,7 @@ export default function Logo({ variant = "full", className }: LogoProps) {
         </g>
       )}
       {showWordmark && wordmarkPaths.map((d, i) => <path key={i} d={d} />)}
+      {variant === "full" && bylinePaths.map((d, i) => <path key={`by${i}`} d={d} fillRule="evenodd" />)}
     </svg>
   );
 }
