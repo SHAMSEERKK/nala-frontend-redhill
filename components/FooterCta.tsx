@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { details } from "./restaurant-details";
 import BookingButton from "./BookingButton";
+import { AddressLine, PhoneLink } from "./site-contact";
 
 const rows = [
   { label: "Open", value: details.days },
   { label: "Lunch", value: details.lunch },
   { label: "Dinner", value: details.dinner },
-  { label: "Where", value: details.address[0].replace(/,$/, "") },
-  { label: "Call", value: details.phone, href: `tel:${details.phone.replaceAll(" ", "")}` },
+  // admin-managed contact details (Settings → General Settings), shown live
+  { label: "Where", value: <AddressLine line={0} trimComma /> },
+  { label: "Call", value: <PhoneLink className="transition-colors duration-150 ease-brand hover:text-gold" /> },
 ];
 
 // King Nala's mace in thin line work, standing between the copy and the details: the
@@ -92,13 +94,7 @@ export default function FooterCta() {
               >
                 <dt className="text-11 font-medium tracking-widest text-sand/70 uppercase">{row.label}</dt>
                 <dd className="text-right text-16 text-white">
-                  {row.href ? (
-                    <a href={row.href} className="transition-colors duration-150 ease-brand hover:text-gold">
-                      {row.value}
-                    </a>
-                  ) : (
-                    row.value
-                  )}
+                  {row.value}
                 </dd>
               </div>
             ))}

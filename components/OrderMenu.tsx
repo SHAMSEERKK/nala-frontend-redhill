@@ -7,8 +7,8 @@ import { label } from "./form-styles";
 import { Chilli } from "./MenuDish";
 import { currency } from "./menu-data";
 import OrderCategories from "./OrderCategories";
-import { orderCourses, orderSettings, type OrderItem } from "./order-data";
-import OrderDish, { DishArch, type OrderDishData } from "./OrderDish";
+import { reloadMenu, useOrderMenu, type OrderCourse, type OrderDishData, type OrderItem } from "./order-data";
+import OrderDish, { DishArch } from "./OrderDish";
 import { useRevealReady } from "./RevealController";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -25,18 +25,19 @@ const normalise = (text: string) =>
     .replace(/[’']/g, "");
 
 // what a search looks through for each dish: its name, description, choices and category
-const searchText = new Map(
-  orderCourses.flatMap((course) =>
-    course.dishes.map((dish) => [
-      dish.key,
-      normalise([dish.name, dish.description, ...dish.items.map((item) => item.choice), course.name].join(" ")),
-    ]),
-  ),
-);
+const buildSearchText = (courses: OrderCourse[]) =>
+  new Map(
+    courses.flatMap((course) =>
+      course.dishes.map((dish) => [
+        dish.key,
+        normalise([dish.name, dish.description, ...dish.items.map((item) => item.choice), course.name].join(" ")),
+      ]),
+    ),
+  );
 
-const allDishes = orderCourses.reduce((sum, course) => sum + course.dishes.length, 0);
+const noCourses: OrderCourse[] = [];
 
-const matches = (dish: OrderDishData, words: string[], vegOnly: boolean) =>
+const matches = (dish: OrderDishData, words: string[], vegOnly: boolean, searchText: Map<string, string>) =>
   (!vegOnly || dish.vegetarian) && words.every((word) => searchText.get(dish.key)?.includes(word));
 
 /**
@@ -46,6 +47,12 @@ const matches = (dish: OrderDishData, words: string[], vegOnly: boolean) =>
  */
 export default function OrderMenu({ children }: { children?: ReactNode }) {
   const cart = useCart();
+  // the branch's menu from the restaurant's system (products, prices, availability, delivery terms)
+  const menu = useOrderMenu();
+  const orderCourses = menu.status === "ready" ? menu.courses : noCourses;
+  const settings = menu.status === "ready" ? menu.settings : null;
+  const searchText = useMemo(() => buildSearchText(orderCourses), [orderCourses]);
+  const allDishes = orderCourses.reduce((sum, course) => sum + course.dishes.length, 0);
   const [query, setQuery] = useState("");
   const [vegOnly, setVegOnly] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -66,7 +73,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
   const filtering = words.length > 0 || vegOnly;
   const courses = orderCourses.map((course) => ({
     ...course,
-    shown: course.dishes.filter((dish) => matches(dish, words, vegOnly)),
+    shown: course.dishes.filter((dish) => matches(dish, words, vegOnly, searchText)),
   }));
   const shownCount = courses.reduce((sum, course) => sum + course.shown.length, 0);
 
@@ -77,7 +84,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
     return orderCourses
       .filter((course) => ids.has(course.id))
       .map((course) => ({ id: course.id, label: course.short ?? course.name, image: course.image }));
-  }, [shownIds]);
+  }, [shownIds, orderCourses]);
 
   // Says things out loud for screen readers. Cleared first so the same words twice are read twice.
   const announce = (message: string) => {
@@ -95,7 +102,9 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
   }, [filtering, shownCount, query, vegOnly]);
 
   // nothing said here: the site-wide cart status (CartDrawer) tells how the order stands after every change
-  const add = (item: OrderItem) => addToCart(item.key);
+  const add = (item: OrderItem) => {
+    if (item.available) addToCart(item.key);
+  };
 
   const clearAll = () => {
     refine();
@@ -126,11 +135,13 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
             <h1 data-reveal="lines" className="mt-3 text-28 leading-[1.25] tracking-[-0.02em] text-balance text-white sm:text-40">
               Order Online
             </h1>
-            {/* placeholder — the fee, minimum and payment come from orderSettings, to confirm with NALA */}
             <p data-reveal="lines" className="mt-3 text-16 leading-[1.5] text-pretty text-sand">
-              The whole menu, cooked to order and brought to your door. Delivery is{" "}
-              {amount(orderSettings.deliveryFee)} on orders of {amount(orderSettings.deliveryMinimum)} or more.{" "}
-              {orderSettings.payment}
+              The whole menu, cooked to order and brought to your door.
+            </p>
+            {/* the branch's delivery terms, set in the admin portal (no reveal: it arrives after load) */}
+            <p className="mt-1 min-h-[1.5em] text-16 leading-[1.5] text-pretty text-sand">
+              {settings &&
+                `Delivery is ${amount(settings.deliveryFee)} on orders of ${amount(settings.deliveryMinimum)} or more. ${settings.payment}`}
             </p>
             <p data-reveal="rise" className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-12 text-sand">
               <span className="flex items-center gap-2">
@@ -223,6 +234,25 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
 
         {/* a flow root, so the strip's bottom margin can't collapse into the margins inside */}
         <div className="container-fill flow-root">
+          {menu.status === "loading" && (
+            <p role="status" className="mt-10 text-16 text-sand">
+              Loading the menu…
+            </p>
+          )}
+          {menu.status === "error" && (
+            <div role="alert" className="mt-10 border border-gold/30 px-6 py-10 text-center">
+              <p className="font-heading text-22 text-white">The menu isn&rsquo;t available right now</p>
+              <p className="mx-auto mt-2 max-w-100 text-14 text-pretty text-sand">{menu.message}</p>
+              <button type="button" onClick={reloadMenu} className={`${outlineButton} mx-auto mt-6 cursor-pointer`}>
+                Try again
+              </button>
+            </div>
+          )}
+          {settings && !settings.accepting && (
+            <p role="status" className="mt-8 border-l-2 border-gold pl-4 text-16 text-pretty text-white">
+              We&rsquo;re not taking online orders right now. You can still browse the menu, or call us to order.
+            </p>
+          )}
           {filtering && (
             <div className="mt-6 flex items-baseline justify-between gap-4 text-14 text-sand">
               <p className="tabular-nums">

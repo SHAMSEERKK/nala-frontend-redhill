@@ -1,16 +1,19 @@
+import { useEffect, useSyncExternalStore } from "react";
 import { createHandoff } from "./handoff";
-import { menu, type Diet } from "./menu-data";
+import { menu as printedMenu, type Diet } from "./menu-data";
+import { BookingApiError, branchId, fetchMenu, type Menu, type OrderStatus } from "./rms-api";
 
-// Online ordering: the printed menu as things you can add to a cart, the order settings, and the
-// placed order handed from checkout to its thank-you page.
+// Online ordering (delivery): the branch's menu from the restaurant's system as things you can add
+// to a cart, its delivery settings, and the placed order handed from checkout to its thank-you
+// page. Products, prices and availability are managed in the admin portal; nothing here is fixed.
 
 export const orderPath = "/order";
 export const checkoutPath = "/checkout";
 export const orderConfirmedPath = "/order/confirmed";
 
-// placeholder photos — stand-ins from the image library (not NALA's dishes) until the restaurant's own
-// food photography arrives. Each category has a few; its dishes take them in turn, and the first is the
-// category's own picture. Replace with one photo per dish when they exist.
+// placeholder photos — stand-ins from the image library, used for products without a photo of
+// their own (upload one in the admin portal and it replaces these). Each category has a few; its
+// products take them in turn, and the first is the category's own picture.
 const photo = (name: string) => `/images/${name}.jpg`;
 const photos: Record<string, string[]> = {
   "pre-starters": ["stonebeck-gougere", "three-cheeses-oatcake-quince"],
@@ -53,26 +56,6 @@ const photos: Record<string, string[]> = {
   ],
   "hot-drinks": ["chocolate-olive-oil-salt", "quince-sheeps-yoghurt-oat-crumble"],
 };
-const photoFor = (courseId: string, index: number) => {
-  const pool = photos[courseId] ?? photos.appetisers;
-  return photo(pool[index % pool.length]);
-};
-
-/** One thing you can add to the cart: a dish, or one choice of a dish (chicken or mutton, say). */
-export type OrderItem = {
-  /** stable id, `course/dish` or `course/dish/choice` */
-  key: string;
-  courseId: string;
-  courseName: string;
-  name: string;
-  choice?: string;
-  price: number;
-  description?: string;
-  diet?: Diet;
-  spice?: 1 | 2;
-  /** the dish's photo (placeholder, see `photos`) */
-  image: string;
-};
 
 const slug = (text: string) =>
   text
@@ -81,10 +64,77 @@ const slug = (text: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+// A category from the restaurant's system matched to the printed menu by name, for its short label
+// ("Seafood" for "Seafood Curries & Fish") and its placeholder photos; categories added later in the
+// admin portal match on a keyword in their name, or fall back to the starters' photos.
+const printed = new Map(printedMenu.map((course) => [course.name.toLowerCase(), course]));
+const poolKey = (category: string) => {
+  const match = printed.get(category.toLowerCase());
+  if (match) return match.id;
+  const name = slug(category);
+  return Object.keys(photos).find((key) => key.split("-").every((word) => name.includes(word))) ?? "appetisers";
+};
+const shortLabel = (category: string) => printed.get(category.toLowerCase())?.short ?? category;
+
+const photoFor = (category: string, index: number) => {
+  const pool = photos[poolKey(category)];
+  return photo(pool[index % pool.length]);
+};
+
+/** One thing you can add to the cart: a product, or one option of a product (chicken or mutton, say). */
+export type OrderItem = {
+  /** stable cart key: `productId` or `productId/optionId` */
+  key: string;
+  productId: string;
+  variantId?: string;
+  courseId: string;
+  courseName: string;
+  name: string;
+  choice?: string;
+  price: number;
+  description?: string;
+  diet?: Diet;
+  spice?: 1 | 2;
+  /** the product's photo, or a placeholder (see `photos`) */
+  image: string;
+  /** switched off for the day in the admin portal: shown, but can't be ordered */
+  available: boolean;
+};
+
+export type OrderDishData = {
+  key: string;
+  name: string;
+  description?: string;
+  diet?: Diet;
+  spice?: 1 | 2;
+  vegetarian: boolean;
+  image: string;
+  available: boolean;
+  items: OrderItem[];
+};
+
+export type OrderCourse = {
+  id: string;
+  name: string;
+  short?: string;
+  image: string;
+  dishes: OrderDishData[];
+};
+
+export type OrderSettings = {
+  currency: string;
+  /** false: the restaurant has paused online ordering */
+  accepting: boolean;
+  deliveryFee: number;
+  /** smallest subtotal accepted */
+  deliveryMinimum: number;
+  /** most of one item per order line */
+  maxQuantity: number;
+  payment: string;
+};
+
 // placeholder — confirm with NALA: dishes the printed menu leaves unmarked, though plainly meat- and
-// fish-free by their names (the menu does print a Veg naan). "Vegetarian" in the UK sense, so egg and
-// dairy are fine. Left out until NALA says: Kerala Parotta and Egg Kallappam, and the panna cotta
-// (usually set with gelatine).
+// fish-free by their names. They pass the Vegetarian filter alongside those marked Veg or Vegan.
 const alsoVegetarian = new Set([
   "Vegetable Pulao Rice",
   "Mushroom Rice",
@@ -104,68 +154,133 @@ const alsoVegetarian = new Set([
   "Choice of Ice Cream",
 ]);
 
-export const orderCourses = menu.map((course) => ({
-  id: course.id,
-  name: course.name,
-  short: course.short,
-  /** the category's photo (placeholder, see `photos`) */
-  image: photoFor(course.id, 0),
-  /** each dish, with one item per choice where it has choices */
-  dishes: course.dishes.map((dish, index) => {
-    const image = photoFor(course.id, index);
-    const base = { courseId: course.id, courseName: course.name, name: dish.name, image };
-    const extras = { description: dish.description, diet: dish.diet, spice: dish.spice };
-    const dishKey = `${course.id}/${slug(dish.name)}`;
-    const items: OrderItem[] =
-      typeof dish.price === "number"
-        ? [{ key: dishKey, ...base, price: dish.price, ...extras }]
-        : dish.price.map((option) => ({
-            key: `${dishKey}/${slug(option.choice)}`,
+function fromApi(menu: Menu): { courses: OrderCourse[]; catalog: Map<string, OrderItem>; settings: OrderSettings } {
+  const courses = menu.categories.map((category) => ({
+    id: category.id,
+    name: category.name,
+    short: shortLabel(category.name),
+    // the first real product photo uploaded for the category, else a placeholder
+    image: category.items.find((product) => product.image_url)?.image_url ?? photoFor(category.name, 0),
+    dishes: category.items.map((product, index): OrderDishData => {
+      const image = product.image_url ?? photoFor(category.name, index);
+      const diet = product.diet || undefined;
+      const spice = product.spice === 0 ? undefined : product.spice;
+      const base = {
+        productId: product.id,
+        courseId: category.id,
+        courseName: category.name,
+        name: product.name,
+        image,
+        description: product.description || undefined,
+        diet,
+        spice,
+        available: product.is_available,
+      };
+      const items: OrderItem[] = product.variants.length
+        ? product.variants.map((variant) => ({
             ...base,
-            choice: option.choice,
-            price: option.price,
-            ...extras,
-          }));
-    // what the Vegetarian filter shows: a Veg / Vegan mark, the Vegetarian course, or the list above
-    const vegetarian = !!dish.diet || course.id === "vegetarian" || alsoVegetarian.has(dish.name);
-    return {
-      key: dishKey,
-      name: dish.name,
-      description: dish.description,
-      diet: dish.diet,
-      spice: dish.spice,
-      vegetarian,
-      image,
-      items,
-    };
-  }),
-}));
+            key: `${product.id}/${variant.id}`,
+            variantId: variant.id,
+            choice: variant.name,
+            price: Number(variant.price),
+          }))
+        : [{ ...base, key: product.id, price: Number(product.price) }];
+      return {
+        key: product.id,
+        name: product.name,
+        description: base.description,
+        diet,
+        spice,
+        vegetarian: !!diet || slug(category.name) === "vegetarian" || alsoVegetarian.has(product.name),
+        image,
+        available: product.is_available,
+        items,
+      };
+    }),
+  }));
+  const catalog = new Map(courses.flatMap((c) => c.dishes.flatMap((d) => d.items)).map((i) => [i.key, i]));
+  const settings: OrderSettings = {
+    currency: menu.currency,
+    accepting: menu.accepting_orders,
+    deliveryFee: Number(menu.delivery_fee),
+    deliveryMinimum: Number(menu.minimum_order),
+    maxQuantity: menu.max_quantity_per_item,
+    payment: menu.payment_note,
+  };
+  return { courses, catalog, settings };
+}
 
-const catalog = new Map(
-  orderCourses.flatMap((course) => course.dishes.flatMap((dish) => dish.items)).map((item) => [item.key, item]),
-);
+// --- the menu store: loaded once per visit, shared by the order page, cart, drawer and checkout ---
 
-/** The item for a cart key, or undefined if it is no longer on the menu. */
-export const orderItem = (key: string) => catalog.get(key);
+export type MenuState =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "ready"; courses: OrderCourse[]; catalog: Map<string, OrderItem>; settings: OrderSettings };
 
-/** "Biryani (Chicken)" — the dish with its choice, if it has one. */
+const loading: MenuState = { status: "loading" };
+let state: MenuState = loading;
+let requested = false;
+const listeners = new Set<() => void>();
+const emit = () => listeners.forEach((listener) => listener());
+
+function load() {
+  if (requested) return;
+  requested = true;
+  if (!branchId) {
+    state = { status: "error", message: "Online ordering isn’t set up for this website yet." };
+    emit();
+    return;
+  }
+  fetchMenu(branchId)
+    .then((menu) => {
+      state = { status: "ready", ...fromApi(menu) };
+      emit();
+    })
+    .catch((error: unknown) => {
+      requested = false; // a later visit to the page tries again
+      state = {
+        status: "error",
+        message: error instanceof BookingApiError ? error.message : "We couldn’t load the menu. Please try again.",
+      };
+      emit();
+    });
+}
+
+/** Fetches the menu again (after an order is refused because something sold out, say). */
+export function reloadMenu() {
+  requested = false;
+  load();
+}
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
+
+/** The branch's menu for ordering. "loading" while prerendering and until the first fetch returns. */
+export function useOrderMenu(): MenuState {
+  const menu = useSyncExternalStore(
+    subscribe,
+    () => state,
+    () => loading,
+  );
+  useEffect(load, []);
+  return menu;
+}
+
+/** "Biryani (Chicken)" — the product with its option, if it has one. */
 export const itemLabel = (item: Pick<OrderItem, "name" | "choice">) =>
   item.choice ? `${item.name} (${item.choice})` : item.name;
 
-// placeholder — confirm with NALA: the delivery fee and minimum, and how guests pay. Orders are
-// delivered to the address given at checkout.
-export const orderSettings = {
-  deliveryFee: 3.5,
-  /** smallest subtotal accepted */
-  deliveryMinimum: 15,
-  /** most of one item per order line */
-  maxQuantity: 20,
-  payment: "Pay by card or cash when your order arrives.",
-};
-
+/** The order as the restaurant's system recorded it, handed to the thank-you page. */
 export type PlacedOrder = {
-  /** shown to the guest, e.g. NALA-4821 */
+  /** the order's private tracking token (null if the confirmation was a repeat of the same order) */
+  trackingToken: string | null;
+  /** shown to the guest, e.g. O-7K3QX2M */
   reference: string;
+  status: OrderStatus;
   name: string;
   email: string;
   whatsapp: string;
@@ -175,6 +290,7 @@ export type PlacedOrder = {
   subtotal: number;
   deliveryFee: number;
   total: number;
+  payment: string;
 };
 
 export const orderHandoff = createHandoff<PlacedOrder>("nala:order");

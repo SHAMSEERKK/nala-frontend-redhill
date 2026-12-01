@@ -2,23 +2,23 @@
 
 import Link from "next/link";
 import BookingButton from "./BookingButton";
-import { bookingHandoff, fromDay, guestsLabel } from "./booking";
+import { bookingHandoff, dateIn, guestsLabel, timeIn } from "./booking";
 import Confirmation, { Arrow, CallUs, ConfirmationPending, goldButton, outlineButton } from "./Confirmation";
 import { useHandoff } from "./handoff";
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-
-// The booking confirmation page's content: the request the booking form just handed over.
+// The booking confirmation page's content: the booking the restaurant's system just made, as the
+// form handed it over. Times are shown in the restaurant's time zone.
 export default function BookingConfirmation() {
   const booking = useHandoff(bookingHandoff);
 
   if (booking === undefined) return <ConfirmationPending />;
 
-  if (!booking) {
+  // nothing handed over, or a request kept from before bookings went live (no reference)
+  if (!booking || typeof booking.reference !== "string" || typeof booking.start !== "string") {
     return (
       <Confirmation
         eyebrow="Reservations"
-        title="No request to show"
+        title="No booking to show"
         intro={
           <>
             Your booking details appear here just after you reserve a table. To book, use the button below or call
@@ -40,20 +40,35 @@ export default function BookingConfirmation() {
     );
   }
 
+  const tz = booking.timezone;
+  const confirmed = booking.status === "confirmed";
   const rows: [string, string][] = [
-    ["Date", dateFormat.format(fromDay(booking.date))],
-    ["Time", booking.time],
+    ["Reference", booking.reference],
+    ["Restaurant", booking.restaurant],
+    ["Date", dateIn(booking.start, tz)],
+    ["Time", `${timeIn(booking.start, tz)} – ${timeIn(booking.end, tz)}`],
     ["Guests", guestsLabel(booking.guests)],
-    ["Name", booking.name],
-    ["Phone", booking.phone],
   ];
+  rows.push(["Name", booking.name], ["Phone", booking.phone_number], ["Email", booking.email]);
   if (booking.notes) rows.push(["Occasion or allergies", booking.notes]);
 
   return (
     <Confirmation
-      eyebrow="Request received"
+      eyebrow={confirmed ? "Table booked" : "Request received"}
       title={`Thank you, ${booking.name.split(" ")[0]}.`}
-      intro="We have your request, and we’ll call you to confirm your table."
+      intro={
+        confirmed ? (
+          <>
+            Your table is booked. Please quote <span className="whitespace-nowrap text-white">{booking.reference}</span>{" "}
+            if you need to change anything.
+          </>
+        ) : (
+          <>
+            We&rsquo;re holding your table while we check your request, and we&rsquo;ll be in touch shortly to confirm
+            it. Your reference is <span className="whitespace-nowrap text-white">{booking.reference}</span>.
+          </>
+        )
+      }
       rows={rows}
       actions={
         <>
@@ -68,7 +83,8 @@ export default function BookingConfirmation() {
       }
     >
       <p data-reveal="rise" className="mt-6 text-14 text-pretty text-sand">
-        Need to change anything? Call us on <CallUs />.
+        Running late, or need to change or cancel? Call us on <CallUs /> and let us know, so we can keep your
+        table or offer it to another guest.
       </p>
     </Confirmation>
   );

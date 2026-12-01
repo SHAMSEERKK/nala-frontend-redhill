@@ -36,7 +36,7 @@ export function DishThumb({ src, clip, className = "w-14" }: { src: string; clip
         <path d={archPath} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
       </svg>
       <div className="relative aspect-3/4 overflow-hidden bg-surface" style={{ clipPath: `url(#${clip})` }}>
-        <Image src={src} alt="" fill sizes="4.5rem" className="object-cover" />
+        <Image src={src} alt="" fill sizes="4.5rem" unoptimized={src.startsWith("http")} className="object-cover" />
       </div>
     </div>
   );

@@ -19,7 +19,7 @@ import { DishThumb, ThumbArch } from "./DishThumb";
 import FloatingCart, { itemCount } from "./FloatingCart";
 import { label } from "./form-styles";
 import { currency } from "./menu-data";
-import { checkoutPath, itemLabel, orderPath, orderSettings } from "./order-data";
+import { checkoutPath, itemLabel, orderPath, type OrderSettings } from "./order-data";
 import { lotusPaths, lotusViewBox } from "./pattern-paths";
 import QuantityStepper from "./QuantityStepper";
 
@@ -33,7 +33,7 @@ const amount = (n: number) => (Number.isInteger(n) ? `£${n}` : currency.format(
 
 // What delivery costs and how guests pay, and, below the minimum, how much more it takes: a gold
 // hairline fills toward the minimum as dishes are added.
-function DeliveryNote({ subtotal }: { subtotal: number }) {
+function DeliveryNote({ subtotal, settings: orderSettings }: { subtotal: number; settings: OrderSettings }) {
   const short = Math.round((orderSettings.deliveryMinimum - subtotal) * 100) / 100;
   return (
     <div className="mt-1.5 text-14 leading-[1.5] text-pretty text-sand">
@@ -115,7 +115,7 @@ export default function CartDrawer({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const pressedBackdrop = useRef(false);
-  const { ready, lines, count, subtotal } = useCart();
+  const { ready, lines, count, subtotal, settings, unavailable } = useCart();
 
   const open = useCallback(() => {
     const el = dialog.current;
@@ -235,7 +235,13 @@ export default function CartDrawer({ children }: { children: ReactNode }) {
                 <p className={label}>Subtotal</p>
                 <p className="text-20 font-medium text-white tabular-nums">{currency.format(subtotal)}</p>
               </div>
-              <DeliveryNote subtotal={subtotal} />
+              {settings && <DeliveryNote subtotal={subtotal} settings={settings} />}
+              {unavailable > 0 && (
+                <p className="mt-2 text-14 text-pretty text-sand">
+                  {unavailable === 1 ? "One item in your cart is" : `${String(unavailable)} items in your cart are`} no
+                  longer available and won&rsquo;t be ordered.
+                </p>
+              )}
               <div className="mt-5 grid gap-2.5">
                 <Link href={checkoutPath} onClick={close} className={`${goldButton} w-full justify-center`}>
                   Checkout

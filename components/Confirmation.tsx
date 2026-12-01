@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { details } from "./restaurant-details";
+import { PhoneLink } from "./site-contact";
 
 // the site's standard buttons: solid gold, then gold outline
 export const goldButton =
@@ -25,14 +26,8 @@ export function Arrow() {
 }
 
 export function CallUs() {
-  return (
-    <a
-      href={`tel:${details.phone.replaceAll(" ", "")}`}
-      className="whitespace-nowrap text-white transition-colors duration-150 ease-brand hover:text-gold"
-    >
-      {details.phone}
-    </a>
-  );
+  // the restaurant's number as managed in the admin portal
+  return <PhoneLink className="whitespace-nowrap text-white transition-colors duration-150 ease-brand hover:text-gold" />;
 }
 
 /** Holds the space while the page hydrates, before the browser's copy of the form is read. */

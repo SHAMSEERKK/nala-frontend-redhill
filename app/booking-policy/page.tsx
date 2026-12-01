@@ -23,15 +23,17 @@ export default function BookingPolicy() {
     >
       <PolicySection id="making-a-booking" title="Making a booking">
         <p>
-          Choose a date, time and number of guests, then leave your name and number. Your booking is a request until we call to
-          confirm it. You can also book by calling us on <a href={tel}>{details.phone}</a>.
+          Choose a date, the number of guests, a time and how long you’d like to stay, then leave your name, number and email.
+          We only offer times when a suitable table is free for your whole visit, and we choose the table for your party.
+          Your booking is made straight away and shown with its reference. If we ever need to check a request first, we’ll say
+          so and confirm it shortly. You can also book by calling us on <a href={tel}>{details.phone}</a>.
         </p>
         <p>Booking is free: we don’t ask for card details or a deposit online.</p>
         <p>Our opening hours: {details.hours}</p>
       </PolicySection>
 
       <PolicySection id="groups" title="Groups of seven or more">
-        <p>Choose 7+ when you book and we’ll call you to plan the evening together.</p>
+        <p>For seven or more guests, please call us so we can plan the evening and seat you together.</p>
       </PolicySection>
 
       <PolicySection id="on-the-day" title="On the day">

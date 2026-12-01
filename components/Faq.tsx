@@ -4,7 +4,7 @@ import { details } from "./restaurant-details";
 const faqs = [
   {
     question: "How do I reserve a table?",
-    answer: `Use Reserve a Table to choose a date, time and number of guests, then leave your name and number. We’ll call to confirm your table. You can also call us on ${details.phone}.`,
+    answer: `Use Reserve a Table to choose a date, the number of guests, a time and how long you’d like to stay. We’ll seat you at a table that suits your party. Leave your name, number and email, and you’ll see your booking and its reference straight away. You can also call us on ${details.phone}.`,
   },
   {
     question: "When are you open?",
@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     question: "Do you take bookings for large groups?",
-    answer: "Yes. For seven or more guests, choose 7+ when you book and we’ll call you to plan the evening together.",
+    answer: "Yes. For seven or more guests, please call us so we can plan the evening and seat you together.",
   },
   {
     question: "Can you cater for allergies and dietary needs?",

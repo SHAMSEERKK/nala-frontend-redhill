@@ -4,11 +4,11 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Chilli } from "./MenuDish";
 import { currency } from "./menu-data";
-import { itemLabel, type OrderItem, type orderCourses } from "./order-data";
+import { itemLabel, type OrderDishData, type OrderItem } from "./order-data";
 import { archPath } from "./pattern-paths";
 import QuantityStepper from "./QuantityStepper";
 
-export type OrderDishData = (typeof orderCourses)[number]["dishes"][number];
+export type { OrderDishData };
 
 const dietLabel = { veg: "Veg", vegan: "Vegan" };
 const spiceLabel = { 1: "Spiced", 2: "Hot" };
@@ -61,6 +61,15 @@ function ItemAction({
   const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
     if (quantity === 1 && (event.target as Element).closest('[aria-label^="Remove"]')) refocus.current = "add";
   };
+
+  if (!item.available) {
+    // switched off for the day in the admin portal: shown, but not orderable
+    return (
+      <span className="flex h-[calc(2.5rem+2px)] w-[calc(7rem+2px)] shrink-0 items-center justify-center border border-white/15 text-11 font-medium tracking-widest text-white/50 uppercase">
+        Unavailable
+      </span>
+    );
+  }
 
   return (
     <div ref={wrap} onClickCapture={onClickCapture} className="shrink-0">
@@ -176,6 +185,8 @@ export default function OrderDish({
                 src={dish.image}
                 alt={dish.name}
                 fill
+                // photos uploaded in the admin portal come from the restaurant's server as they are
+                unoptimized={dish.image.startsWith("http")}
                 loading={eager ? "eager" : "lazy"}
                 sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 25vw, (min-width: 640px) 13vw, 29vw"
                 className="object-cover motion-safe:animate-settle"

@@ -7,6 +7,7 @@ import { messageHandoff, sentPath } from "./enquiry-message";
 import { box, chip, errorText, fieldLabel, input, label, textarea } from "./form-styles";
 import { details } from "./restaurant-details";
 import RoyalFrame from "./RoyalFrame";
+import { PhoneLink } from "./site-contact";
 
 // placeholder — confirm the enquiry topics with NALA
 const topics = ["General", "Large group", "Celebration", "Feedback"];
@@ -173,12 +174,7 @@ export default function EnquiryForm() {
       <div className="mt-6 flex flex-col gap-4 border-t border-gold/20 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-14 text-sand">
           Prefer to talk? Call us on{" "}
-          <a
-            href={`tel:${details.phone.replaceAll(" ", "")}`}
-            className="text-white transition-colors duration-150 ease-brand hover:text-gold"
-          >
-            {details.phone}
-          </a>
+          <PhoneLink className="text-white transition-colors duration-150 ease-brand hover:text-gold" />
           .
         </p>
         <button

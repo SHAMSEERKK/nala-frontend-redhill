@@ -1,5 +1,6 @@
 import PageHero from "./PageHero";
 import { details } from "./restaurant-details";
+import { AddressLine, EmailLink, PhoneLink } from "./site-contact";
 
 const address = details.address.join(" ");
 // Google Maps' documented search link: opens the address in Maps, ready for directions
@@ -21,9 +22,9 @@ export default function ContactHero() {
         <address className="not-italic">
           <p className={label}>Visit Us</p>
           <p className="mt-3 text-16 leading-[1.5] text-white">
-            {details.address[0]}
+            <AddressLine line={0} />
             <br />
-            {details.address[1]}
+            <AddressLine line={1} />
           </p>
           <a
             href={directions}
@@ -51,15 +52,11 @@ export default function ContactHero() {
           <div className="mt-6 grid gap-6 border-t border-gold/20 pt-6 lg:grid-cols-2">
             <div>
               <p className={label}>Call</p>
-              <a href={`tel:${details.phone.replaceAll(" ", "")}`} className={`mt-2 block text-16 text-white ${link}`}>
-                {details.phone}
-              </a>
+              <PhoneLink className={`mt-2 block text-16 text-white ${link}`} />
             </div>
             <div>
               <p className={label}>Email</p>
-              <a href={`mailto:${details.email}`} className={`mt-2 block text-16 text-white ${link}`}>
-                {details.email}
-              </a>
+              <EmailLink className={`mt-2 block text-16 text-white ${link}`} />
             </div>
           </div>
         </address>

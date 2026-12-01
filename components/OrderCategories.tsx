@@ -118,6 +118,7 @@ export default function OrderCategories({ items }: { items: OrderCategory[] }) {
               href={`#${item.id}`}
               aria-current={active === item.id ? "true" : undefined}
               onClick={(event) => jump(event, item.id)}
+              title={item.label}
               className="group flex w-20 flex-col items-center gap-2 py-3 outline-gold transition-[padding] duration-300 ease-brand group-data-stuck/strip:py-2 focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none lg:w-[5.25rem]"
             >
               {/* the photo inside a fine gold ring; the course in view gets a stronger ring and a diamond */}
@@ -129,6 +130,7 @@ export default function OrderCategories({ items }: { items: OrderCategory[] }) {
                     fill
                     loading="eager"
                     sizes="(min-width: 1024px) 4.5vw, (min-width: 640px) 8.6vw, 16.3vw"
+                    unoptimized={item.image.startsWith("http")}
                     className="object-cover transition-[scale] duration-500 ease-brand motion-safe:group-hover:scale-110"
                   />
                 </span>
@@ -137,7 +139,8 @@ export default function OrderCategories({ items }: { items: OrderCategory[] }) {
                   className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rotate-45 bg-gold opacity-0 transition-opacity duration-150 ease-brand group-aria-[current]:opacity-100"
                 />
               </span>
-              <span className="text-12 leading-[1.4] font-medium whitespace-nowrap text-sand transition-colors duration-150 ease-brand group-hover:text-white group-aria-[current]:text-gold">
+              {/* up to two centred lines: longer category names wrap instead of running into the next */}
+              <span className="line-clamp-2 min-h-[2.8em] w-full text-center text-12 leading-[1.4] font-medium text-balance break-words text-sand transition-colors duration-150 ease-brand group-hover:text-white group-aria-[current]:text-gold">
                 {item.label}
               </span>
             </a>

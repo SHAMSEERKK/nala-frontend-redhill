@@ -1,7 +1,7 @@
 "use client";
 
 import { setQuantity } from "./cart";
-import { orderSettings } from "./order-data";
+import { useOrderMenu } from "./order-data";
 
 const button =
   "flex size-10 cursor-pointer items-center justify-center text-white outline-gold transition-colors duration-150 ease-brand hover:bg-gold hover:text-forest-night focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:cursor-not-allowed disabled:text-white/25 disabled:hover:bg-transparent";
@@ -21,6 +21,8 @@ export default function QuantityStepper({
   label: string;
   className?: string;
 }) {
+  const menu = useOrderMenu();
+  const maxQuantity = menu.status === "ready" ? menu.settings.maxQuantity : 20;
   return (
     <div role="group" aria-label={`${label} quantity`} className={`flex items-center border border-gold/50 ${className}`}>
       <button
@@ -38,7 +40,7 @@ export default function QuantityStepper({
       <button
         type="button"
         aria-label={`Add one ${label}`}
-        disabled={quantity >= orderSettings.maxQuantity}
+        disabled={quantity >= maxQuantity}
         onClick={() => setQuantity(itemKey, quantity + 1)}
         className={button}
       >

@@ -1,5 +1,6 @@
 import ArchPhoto from "./ArchPhoto";
 import { details } from "./restaurant-details";
+import { PhoneLink } from "./site-contact";
 
 // placeholder copy to confirm with NALA; it promises only what the FAQ already does
 const points = ["Tables for seven or more", "A menu planned with you", "Birthdays, anniversaries and family feasts"];
@@ -65,12 +66,9 @@ export default function Celebrations() {
                 <path d="M8 13V3M4 7l4-4 4 4" />
               </svg>
             </a>
-            <a
-              href={`tel:${details.phone.replaceAll(" ", "")}`}
-              className="flex h-11 items-center border border-gold/50 px-7 text-12 font-medium tracking-widest whitespace-nowrap text-white uppercase outline-gold transition-colors duration-150 ease-brand hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              Call {details.phone}
-            </a>
+            <PhoneLink className="flex h-11 items-center border border-gold/50 px-7 text-12 font-medium tracking-widest whitespace-nowrap text-white uppercase outline-gold transition-colors duration-150 ease-brand hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4">
+              Call{" "}
+            </PhoneLink>
           </div>
         </div>
       </div>
