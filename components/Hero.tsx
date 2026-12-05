@@ -2,8 +2,14 @@ import Link from "next/link";
 import HeroWheel, { type WheelItem } from "./HeroWheel";
 import BookingButton from "./BookingButton";
 
-// photos from NALA's Redhill shoot; dish names as on the Redhill menu
+// photos from NALA's Redhill shoot (dish names as on the Redhill menu), opening on the bar so visitors see
+// straight away that NALA is a pub as well as a restaurant; the pint and the wine are generic stock photos
 const wheelItems: WheelItem[] = [
+  {
+    src: "/images/nala-redhill-bar-and-hand-pumps.jpg",
+    title: "The bar",
+    description: "Real ales and lagers on tap, Common Road, Earlswood",
+  },
   {
     src: "/images/nala-crispy-rolls-with-chutneys.jpg",
     title: "Jhinga Til-Tala",
@@ -13,6 +19,11 @@ const wheelItems: WheelItem[] = [
     src: "/images/nala-spritz-and-sizzling-starter.jpg",
     title: "At the bar",
     description: "A spritz beside a sizzling starter",
+  },
+  {
+    src: "/images/bar-pint-poured-from-the-tap.jpg",
+    title: "A pint at the bar",
+    description: "Pulled fresh from the tap",
   },
   {
     src: "/images/nala-fritters-with-red-chutney-and-mint-dip.jpg",
@@ -38,6 +49,11 @@ const wheelItems: WheelItem[] = [
     src: "/images/nala-grilled-sharing-bowl.jpg",
     title: "Devil Chicken",
     description: "Chicken and bell peppers in a tangy, spicy sauce",
+  },
+  {
+    src: "/images/bar-red-wine-glasses-raised.jpg",
+    title: "Drinks with friends",
+    description: "Wine, cocktails and a proper local welcome",
   },
   {
     src: "/images/nala-burger-and-fries.jpg",

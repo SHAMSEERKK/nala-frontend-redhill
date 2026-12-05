@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState, type MouseEvent } from "react";
 import BookingButton from "./BookingButton";
 import CartButton from "./CartButton";
 import { orderPath } from "./order-data";
@@ -25,6 +25,20 @@ function isActive(pathname: string | null, href: string) {
 
 type LinksProps = { pathname: string | null; onNavigate: () => void };
 
+// A link to a section of the home page ("/#bar"). The router won't scroll when the address already ends in
+// that hash (a second click, or after scrolling back up), so on the home page the section is scrolled to
+// directly; from any other page the link navigates as usual and the browser lands on the section.
+function scrollToSection(event: MouseEvent<HTMLAnchorElement>, href: string) {
+  const [path, id] = href.split("#");
+  if (!id || window.location.pathname !== (path || "/")) return;
+  const section = document.getElementById(id);
+  if (!section) return;
+  event.preventDefault();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  window.history.replaceState(window.history.state, "", `#${id}`);
+}
+
 function Links({ pathname, onNavigate }: LinksProps) {
   return (
     <ul className="flex flex-col sm:flex-row sm:gap-5 lg:gap-8">
@@ -34,7 +48,10 @@ function Links({ pathname, onNavigate }: LinksProps) {
             href={link.href}
             className="block border-b border-border py-3 whitespace-nowrap font-heading text-24 font-bold tracking-wide text-white transition-colors duration-150 ease-brand hover:text-gold aria-[current=page]:text-gold sm:border-transparent sm:py-1.5 sm:font-sans sm:text-16 sm:font-medium sm:tracking-normal sm:hover:border-border"
             aria-current={isActive(pathname, link.href) ? "page" : undefined}
-            onClick={onNavigate}
+            onClick={(event) => {
+              scrollToSection(event, link.href);
+              onNavigate();
+            }}
           >
             {link.label}
             {link.rest && <span className="sm:max-lg:hidden">{link.rest}</span>}
