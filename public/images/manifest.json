@@ -318,5 +318,46 @@
     "file": "/images/wild-garlic-new-potato-curd.jpg",
     "alt": "Wild garlic, new potato, curd",
     "source": "https://framerusercontent.com/images/gZesjMeIPETh0m15VHG1r19YMaA.jpg"
+  },
+  {
+    "file": "/images/bar-pint-poured-from-the-tap.jpg",
+    "alt": "A pint of beer poured from the tap",
+    "source": "https://unsplash.com/photos/clear-glass-mug-1F1p3kwPqjc",
+    "credit": "Photo by Poojitha Prasad on Unsplash (Unsplash License)"
+  },
+  {
+    "file": "/images/bar-red-wine-glasses-raised.jpg",
+    "alt": "Two glasses of red wine raised at the bar",
+    "source": "https://unsplash.com/photos/a-person-holding-a-glass-of-wine-in-their-hand-TViy-e-14bo",
+    "credit": "Photo by Roppo Baker on Unsplash (Unsplash License)"
+  },
+  {
+    "file": "/images/bar-cocktail-with-orange-on-the-bar.jpg",
+    "alt": "A cocktail with orange on a dark bar",
+    "source": "https://unsplash.com/photos/cocktail-with-orange-slice-and-cinnamon-stick-on-bar-7c3kfbsQqFY",
+    "credit": "Photo by Milan Trninic on Unsplash (Unsplash License)"
+  },
+  {
+    "file": "/images/nala-redhill-bar-and-hand-pumps.jpg",
+    "alt": "The bar at NALA in Earlswood: hand pumps, lager taps and a wall of spirits",
+    "source": "NALA Redhill shoot, DSC03655.JPG (Google Drive)"
+  },
+  {
+    "file": "/images/music-guitar-played-at-night.jpg",
+    "alt": "An acoustic guitar being played",
+    "source": "https://unsplash.com/photos/person-playing-guitar-2UuhMZEChdc",
+    "credit": "Photo by Gabriel Gurrola on Unsplash (Unsplash License)"
+  },
+  {
+    "file": "/images/music-crowd-hands-up-under-warm-lights.jpg",
+    "alt": "A crowd with hands in the air under warm lights",
+    "source": "https://unsplash.com/photos/a-crowd-of-people-at-a-concert-with-their-hands-in-the-air-ytgUq-myti8",
+    "credit": "Photo by Alfonso Scarpa on Unsplash (Unsplash License)"
+  },
+  {
+    "file": "/images/music-dancing-under-coloured-lights.jpg",
+    "alt": "A silhouette dancing under coloured lights",
+    "source": "https://unsplash.com/photos/silhouette-of-person-dancing-dkTldxHj6_s",
+    "credit": "Photo by Dima Pechurin on Unsplash (Unsplash License)"
   }
 ]

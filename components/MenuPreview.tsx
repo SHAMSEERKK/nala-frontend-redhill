@@ -68,11 +68,11 @@ export default function MenuPreview() {
             Dinner is served
           </h2>
           <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
-            À la carte, from the Malabar coast to the tandoor. Here is a taste; the full menu adds biryanis, dosas and
-            the pub classics, reimagined.
+            À la carte, from the Malabar coast to the tandoor. Here is a sample — our full menu also features biryanis,
+            dosas and reimagined pub classics.
           </p>
           <p data-reveal="rise" className="mt-4 text-14 text-sand">
-            {details.days}, {details.dinner}
+            {details.days} | Dinner: {details.dinner}
           </p>
 
           {courses.map((course) => (

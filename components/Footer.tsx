@@ -4,7 +4,7 @@ import Logo from "./Logo";
 import { details } from "./restaurant-details";
 import BookingButton from "./BookingButton";
 import { policies } from "./policies";
-import { AddressLine, EmailLink, PhoneLink } from "./site-contact";
+import { AddressLine, EmailLink, MapsLink, PhoneLink } from "./site-contact";
 
 const columns = [
   {
@@ -47,14 +47,15 @@ export default function Footer() {
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grain opacity-[0.07] mix-blend-soft-light" />
 
-      <div className="relative container-fill pt-section pb-8">
+      {/* the extra bottom room on phones keeps the last row clear of mobile browser toolbars (Safari's floating URL bar) */}
+      <div className="relative container-fill pt-section pb-25 sm:pb-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-12 lg:gap-x-10">
           <div data-reveal="rise" className="col-span-2 sm:col-span-3 lg:col-span-4">
             <Link href="/" className="inline-block text-gold" aria-label="NALA home">
               <Logo className="h-20 w-auto sm:h-24" />
             </Link>
             <p className="mt-6 max-w-88 text-pretty text-sand/80">
-              Royal Indian cooking, done the slow way. Named for King Nala, whose cooking was so good that India still
+              Royal Indian cooking and a proper local pub in Earlswood. Named after King Nala, whose cooking was so good that India still
               calls a perfect dish <em className="text-white">nala&nbsp;paakam</em>.
             </p>
           </div>
@@ -87,9 +88,11 @@ export default function Footer() {
             <h2 className={label}>Find Us</h2>
             <address className="mt-5 space-y-3 not-italic">
               <p>
-                <AddressLine line={0} />
-                <br />
-                <AddressLine line={1} />
+                <MapsLink className={link}>
+                  <AddressLine line={0} />
+                  <br />
+                  <AddressLine line={1} />
+                </MapsLink>
               </p>
               <p>
                 <PhoneLink className={`block ${link}`} />

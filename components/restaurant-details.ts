@@ -1,8 +1,9 @@
 // NALA by Joshua Tree, Redhill: address, phone and email (shown in the footer, FAQ and the closing call to
 // action). The opening hours below are still placeholders to confirm with the restaurant. The hours are kept in parts so the call to action can list them row by row.
-const days = "Tuesday to Sunday";
-const lunch = "12 until 3";
-const dinner = "6 until 10.30";
+// written the UK way, with colons and am/pm
+const days = "Tuesday – Sunday";
+const lunch = "12:00 – 3:00 pm";
+const dinner = "6:00 – 10:30 pm";
 
 export const details = {
   address: ["30 Common Road, Earlswood,", "Redhill RH1 6HG"],
@@ -11,7 +12,7 @@ export const details = {
   days,
   lunch,
   dinner,
-  hours: `${days}. Lunch ${lunch}, dinner ${dinner}.`,
+  hours: `${days} | Lunch: ${lunch} | Dinner: ${dinner}`,
 };
 
 // The same details in machine-readable form for search engines (structured data, sitemap, robots.txt and
@@ -19,7 +20,7 @@ export const details = {
 // the live address when the site is deployed.
 export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nala.restaurant",
-  name: "NALA",
+  name: "NALA by Joshua Tree",
   telephone: "+44 7943 568484",
   address: {
     streetAddress: "30 Common Road, Earlswood",

@@ -62,7 +62,7 @@ export default function BookingDialog({ children }: { children: ReactNode }) {
                   </h2>
                 </div>
                 <p className="mt-4 max-w-88 text-16 leading-[1.5] text-pretty text-sand lg:mt-0 lg:mr-14">
-                  Choose a date, a time and how many of you are coming. We&rsquo;ll find the right table, and your booking is made there and then.
+                  Choose your date, time and party size for instant confirmation.
                 </p>
               </>
             }

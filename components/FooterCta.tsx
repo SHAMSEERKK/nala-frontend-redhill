@@ -1,14 +1,21 @@
 import Link from "next/link";
 import { details } from "./restaurant-details";
 import BookingButton from "./BookingButton";
-import { AddressLine, PhoneLink } from "./site-contact";
+import { AddressLine, MapsLink, PhoneLink } from "./site-contact";
 
 const rows = [
   { label: "Open", value: details.days },
   { label: "Lunch", value: details.lunch },
   { label: "Dinner", value: details.dinner },
   // admin-managed contact details (Settings → General Settings), shown live
-  { label: "Where", value: <AddressLine line={0} trimComma /> },
+  {
+    label: "Where",
+    value: (
+      <MapsLink className="transition-colors duration-150 ease-brand hover:text-gold">
+        <AddressLine line={0} trimComma />
+      </MapsLink>
+    ),
+  },
   { label: "Call", value: <PhoneLink className="transition-colors duration-150 ease-brand hover:text-gold" /> },
 ];
 

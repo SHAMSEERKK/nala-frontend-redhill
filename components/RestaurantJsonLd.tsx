@@ -12,9 +12,9 @@ export default function RestaurantJsonLd() {
 
   const data = {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
+    "@type": ["Restaurant", "BarOrPub"],
     name: site.name,
-    description: "Royal Indian cooking, done the slow way.",
+    description: "An Indian restaurant and pub in Earlswood, Redhill: royal Indian cooking and a proper local bar.",
     url: site.url,
     image: new URL("/opengraph-image", site.url).toString(),
     logo: new URL("/apple-icon", site.url).toString(),

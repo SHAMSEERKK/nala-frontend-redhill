@@ -34,7 +34,7 @@ const faqs = [
   {
     question: "Why is the restaurant called NALA?",
     answer:
-      "NALA is named for King Nala of the Mahabharata, a warrior king remembered as a legendary cook. In India, food cooked to perfection is still called nala paakam.",
+      "NALA is named after King Nala of the Mahabharata, a warrior king remembered as a legendary cook. In India, food cooked to perfection is still called nala paakam.",
   },
 ];
 

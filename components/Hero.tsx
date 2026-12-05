@@ -2,8 +2,14 @@ import Link from "next/link";
 import HeroWheel, { type WheelItem } from "./HeroWheel";
 import BookingButton from "./BookingButton";
 
-// photos from NALA's Redhill shoot; dish names as on the Redhill menu
+// photos from NALA's Redhill shoot (dish names as on the Redhill menu), opening on the bar so visitors see
+// straight away that NALA is a pub as well as a restaurant; the pint and the wine are generic stock photos
 const wheelItems: WheelItem[] = [
+  {
+    src: "/images/nala-redhill-bar-and-hand-pumps.jpg",
+    title: "The bar",
+    description: "Real ales and lagers on tap, Common Road, Earlswood",
+  },
   {
     src: "/images/nala-crispy-rolls-with-chutneys.jpg",
     title: "Jhinga Til-Tala",
@@ -13,6 +19,11 @@ const wheelItems: WheelItem[] = [
     src: "/images/nala-spritz-and-sizzling-starter.jpg",
     title: "At the bar",
     description: "A spritz beside a sizzling starter",
+  },
+  {
+    src: "/images/bar-pint-poured-from-the-tap.jpg",
+    title: "A pint at the bar",
+    description: "Pulled fresh from the tap",
   },
   {
     src: "/images/nala-fritters-with-red-chutney-and-mint-dip.jpg",
@@ -40,9 +51,19 @@ const wheelItems: WheelItem[] = [
     description: "Chicken and bell peppers in a tangy, spicy sauce",
   },
   {
+    src: "/images/bar-red-wine-glasses-raised.jpg",
+    title: "Drinks with friends",
+    description: "Wine, cocktails and a proper local welcome",
+  },
+  {
     src: "/images/nala-burger-and-fries.jpg",
     title: "Tandoori Chicken Burger",
     description: "The pub classic, reimagined, with gunpowder chips",
+  },
+  {
+    src: "/images/bar-cocktail-with-orange-on-the-bar.jpg",
+    title: "Cocktails at the bar",
+    description: "Mixed to order, with a twist of orange",
   },
   {
     src: "/images/nala-table-laid-for-a-feast.jpg",
@@ -76,7 +97,7 @@ export default function Hero() {
         <div className="max-w-[34rem] lg:max-w-[36rem]">
           {/* gold on forest-deep is 4.6:1, enough for small text */}
           <p data-reveal="rise" className="mb-2 text-11 leading-none font-medium tracking-widest text-gold uppercase">
-            Royal Indian Cuisine
+            Indian Restaurant &amp; Pub · Earlswood, Redhill
           </p>
           <h1
             data-reveal="lines"
@@ -89,7 +110,7 @@ export default function Hero() {
           {/* non-breaking spaces keep each em dash off the start of a line */}
           <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
             Rooted in the legend of King Nala&nbsp;— warrior, master chef and symbol of divine hospitality&nbsp;—
-            NALA brings royal Indian cuisine to the modern table.
+            NALA is a royal Indian kitchen and a proper local pub in Earlswood, Redhill.
           </p>
           {/* the site's standard buttons: solid gold, then gold outline */}
           <div data-reveal="rise" className="mt-7 flex flex-wrap items-center gap-3">
