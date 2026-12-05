@@ -42,8 +42,8 @@ export default function MenuPreview() {
             <div data-reveal="image" className="overflow-hidden">
               <div className="relative aspect-3/4 bg-surface [clip-path:url(#menu-arch)]">
                 <Image
-                  src="/images/the-dining-room-in-the-evening-tables-laid-by-a-tall-sash-wi.jpg"
-                  alt="A table laid for dinner by candlelight beside a tall window"
+                  src="/images/nala-table-laid-for-dinner-wide.jpg"
+                  alt="A table laid with starters, salads and dips"
                   fill
                   sizes="(min-width: 1024px) 36vw, (min-width: 640px) 26rem, 92vw"
                   className="object-cover object-[42%_50%] motion-safe:animate-settle"

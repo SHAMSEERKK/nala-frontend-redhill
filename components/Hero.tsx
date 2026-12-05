@@ -2,57 +2,57 @@ import Link from "next/link";
 import HeroWheel, { type WheelItem } from "./HeroWheel";
 import BookingButton from "./BookingButton";
 
-// placeholder captions describing the current photos — replace with NALA's dishes
+// photos from NALA's Redhill shoot; dish names as on the Redhill menu
 const wheelItems: WheelItem[] = [
   {
-    src: "/images/hand-chopped-beef-tartare-with-a-cured-egg-yolk.jpg",
-    title: "Beef tartare",
-    description: "Hand-chopped, with a cured egg yolk",
+    src: "/images/nala-crispy-rolls-with-chutneys.jpg",
+    title: "Jhinga Til-Tala",
+    description: "King prawns crusted in toasted sesame",
   },
   {
-    src: "/images/damson-night-a-long-supper-club-table-laid-by-candlelight.jpg",
-    title: "Damson Night",
-    description: "A long supper-club table, laid by candlelight",
+    src: "/images/nala-spritz-and-sizzling-starter.jpg",
+    title: "At the bar",
+    description: "A spritz beside a sizzling starter",
   },
   {
-    src: "/images/four-wedges-of-stonebeck-cheese-laid-out-for-a-tasting.jpg",
-    title: "Stonebeck cheese",
-    description: "Four wedges laid out for a tasting",
+    src: "/images/nala-fritters-with-red-chutney-and-mint-dip.jpg",
+    title: "NALA’s 65",
+    description: "Gunpowder-spiced chicken, tomato-garlic chutney",
   },
   {
-    src: "/images/the-counter-from-the-diners-side-chefs-working-at-the-pass.jpg",
-    title: "The counter",
-    description: "Chefs at the pass, seen from the diner's side",
+    src: "/images/nala-chef-plating-at-the-pass.jpg",
+    title: "At the pass",
+    description: "Every plate finished by hand",
   },
   {
-    src: "/images/hand-dived-scallops-on-a-boat-deck-off-westray.jpg",
-    title: "Hand-dived scallops",
-    description: "On the boat deck, off Westray",
+    src: "/images/nala-street-style-chaat-with-pomegranate.jpg",
+    title: "Samosa Chana Chaat",
+    description: "Sweet yoghurt, tamarind and pomegranate",
   },
   {
-    src: "/images/the-seed-room-laid-for-a-private-dinner-beside-the-old-seed.jpg",
-    title: "The Seed Room",
-    description: "Laid for a private dinner",
-  },
-  {
-    src: "/images/wheels-of-stonebeck-cheese-ageing-on-wooden-shelves.jpg",
-    title: "Stonebeck wheels",
-    description: "Ageing on wooden shelves",
-  },
-  {
-    src: "/images/a-butcher-in-a-canvas-apron-breaking-down-a-side-of-longhorn.jpg",
-    title: "Longhorn beef",
-    description: "A whole side, broken down by hand",
-  },
-  {
-    src: "/images/the-whole-restaurant-laid-for-a-party-every-table-set.jpg",
+    src: "/images/nala-dining-room-under-the-nala-arch.jpg",
     title: "The dining room",
-    description: "Every table set for a party",
+    description: "Laid for dinner beneath the NALA arch",
   },
   {
-    src: "/images/stoneground-flour-and-ears-of-wheat-at-oakley-mill.jpg",
-    title: "Oakley Mill flour",
-    description: "Stoneground, beside ears of wheat",
+    src: "/images/nala-grilled-sharing-bowl.jpg",
+    title: "Devil Chicken",
+    description: "Chicken and bell peppers in a tangy, spicy sauce",
+  },
+  {
+    src: "/images/nala-burger-and-fries.jpg",
+    title: "Tandoori Chicken Burger",
+    description: "The pub classic, reimagined, with gunpowder chips",
+  },
+  {
+    src: "/images/nala-table-laid-for-a-feast.jpg",
+    title: "A table to share",
+    description: "Laid for a feast with friends",
+  },
+  {
+    src: "/images/nala-starters-and-burgers-to-share.jpg",
+    title: "The spread",
+    description: "Starters, burgers and sides to share",
   },
 ];
 
@@ -65,6 +65,12 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gold/12 pattern-lotus [--pattern-size:3.5rem] sm:[--pattern-size:4rem] lg:[--pattern-size:4.5rem]" />
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grain opacity-[0.07] mix-blend-soft-light" />
+      {/* the brand book's caparisoned horse, large and faded into the green like on the brand cover:
+          rising from the bottom edge between the copy and the photo wheel, facing the words */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-28 bottom-[38%] aspect-563/551 w-[26rem] bg-gold opacity-[0.11] mask-[url(/images/horse-motif.svg)] mask-contain mask-no-repeat sm:-right-20 sm:w-[34rem] lg:right-auto lg:-bottom-[10%] lg:left-[18%] lg:w-[min(52vw,50rem)]"
+      />
 
       <div className="container-fill relative z-20 pt-[calc(var(--spacing-header)+2.5rem)] sm:pt-[calc(var(--spacing-header)+4rem)] lg:flex lg:h-full lg:items-center lg:pt-0">
         <div className="max-w-[34rem] lg:max-w-[36rem]">

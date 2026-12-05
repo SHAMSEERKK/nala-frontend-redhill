@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ImageResponse } from "next/og";
-import { emblemPaths, rulePaths, viewBoxes, wordmarkPaths } from "@/components/logo-paths";
+import { bylinePaths, emblemPaths, rulePaths, viewBoxes, wordmarkPaths } from "@/components/logo-paths";
 
 export const alt = "NALA — Royal Indian Cuisine";
 export const size = { width: 1200, height: 630 };
@@ -37,7 +37,7 @@ export default function OpengraphImage() {
         {diamond({ bottom: 34, right: 34 })}
 
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <svg viewBox={viewBoxes.full} width={420} height={279} fill={gold}>
+          <svg viewBox={viewBoxes.full} width={420} height={341} fill={gold}>
             {emblemPaths.map((d, i) => (
               <path key={`e${i}`} d={d} />
             ))}
@@ -49,8 +49,11 @@ export default function OpengraphImage() {
             {wordmarkPaths.map((d, i) => (
               <path key={`w${i}`} d={d} />
             ))}
+            {bylinePaths.map((d, i) => (
+              <path key={`b${i}`} d={d} fillRule="evenodd" />
+            ))}
           </svg>
-          <div style={{ marginTop: 44, fontSize: 26, letterSpacing: 12, color: gold, textTransform: "uppercase" }}>
+          <div style={{ marginTop: 32, fontSize: 26, letterSpacing: 12, color: gold, textTransform: "uppercase" }}>
             Royal Indian Cuisine
           </div>
         </div>
