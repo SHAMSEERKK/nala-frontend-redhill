@@ -61,6 +61,11 @@ const wheelItems: WheelItem[] = [
     description: "The pub classic, reimagined, with gunpowder chips",
   },
   {
+    src: "/images/bar-cocktail-with-orange-on-the-bar.jpg",
+    title: "Cocktails at the bar",
+    description: "Mixed to order, with a twist of orange",
+  },
+  {
     src: "/images/nala-table-laid-for-a-feast.jpg",
     title: "A table to share",
     description: "Laid for a feast with friends",

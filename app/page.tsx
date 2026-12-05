@@ -3,6 +3,7 @@ import Faq from "@/components/Faq";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import MenuPreview from "@/components/MenuPreview";
+import MusicNights from "@/components/MusicNights";
 import Reservation from "@/components/Reservation";
 import RestaurantJsonLd from "@/components/RestaurantJsonLd";
 import SignatureDishes from "@/components/SignatureDishes";
@@ -23,6 +24,7 @@ export default function Home() {
       <Statement />
       <Welcome />
       <TheBar />
+      <MusicNights />
       <SignatureDishes />
       <MenuPreview />
       <Reservation />
