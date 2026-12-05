@@ -3,7 +3,7 @@ import { site } from "@/components/restaurant-details";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — Royal Indian Dining, Redhill`,
+    name: `${site.name} — Indian Restaurant & Pub, Redhill`,
     short_name: "NALA",
     description: "Royal Indian cooking, done the slow way.",
     start_url: "/",

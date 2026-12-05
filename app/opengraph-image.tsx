@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { ImageResponse } from "next/og";
 import { bylinePaths, emblemPaths, rulePaths, viewBoxes, wordmarkPaths } from "@/components/logo-paths";
 
-export const alt = "NALA — Royal Indian Cuisine";
+export const alt = "NALA by Joshua Tree — Indian Restaurant & Pub, Earlswood, Redhill";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,7 +54,7 @@ export default function OpengraphImage() {
             ))}
           </svg>
           <div style={{ marginTop: 32, fontSize: 26, letterSpacing: 12, color: gold, textTransform: "uppercase" }}>
-            Royal Indian Cuisine
+            Indian Restaurant &amp; Pub
           </div>
         </div>
       </div>

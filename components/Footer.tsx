@@ -55,7 +55,7 @@ export default function Footer() {
               <Logo className="h-20 w-auto sm:h-24" />
             </Link>
             <p className="mt-6 max-w-88 text-pretty text-sand/80">
-              Royal Indian cooking, done the slow way. Named after King Nala, whose cooking was so good that India still
+              Royal Indian cooking and a proper local pub in Earlswood. Named after King Nala, whose cooking was so good that India still
               calls a perfect dish <em className="text-white">nala&nbsp;paakam</em>.
             </p>
           </div>
