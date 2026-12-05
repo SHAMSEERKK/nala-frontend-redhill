@@ -87,3 +87,20 @@ export function AddressLine({ line, trimComma = false }: { line: 0 | 1; trimComm
   const text = useSiteContact().address[line];
   return <>{trimComma ? text.replace(/,$/, "") : text}</>;
 }
+
+/** The address as a link that opens it in Google Maps (the app on phones), ready for directions. */
+export function MapsLink({ className, children }: { className?: string; children: ReactNode }) {
+  const { address } = useSiteContact();
+  const query = address.map((line) => line.replace(/,$/, "")).join(", ");
+  return (
+    <a
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {children}
+      <span className="sr-only"> (opens Google Maps in a new tab)</span>
+    </a>
+  );
+}

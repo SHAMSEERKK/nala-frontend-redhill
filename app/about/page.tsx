@@ -8,7 +8,7 @@ import Testimonials from "@/components/Testimonials";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "NALA is named for Nala of Nishadha, the warrior king of the Mahabharata remembered as a legendary cook. Read his legend and how we cook in his honour.",
+    "NALA is named after Nala of Nishadha, the warrior king of the Mahabharata remembered as a legendary cook. Read his legend and how we cook in his honour.",
   alternates: { canonical: "/about" },
 };
 

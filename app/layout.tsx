@@ -29,10 +29,10 @@ const geist = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "NALA — Royal Indian Cuisine",
-    template: "%s — NALA",
+    default: "NALA by Joshua Tree — Royal Indian Dining & Pub Classics in Earlswood, Redhill",
+    template: "%s — NALA, Earlswood, Redhill",
   },
-  description: `Royal Indian cooking, done the slow way. NALA brings the dishes of India’s royal kitchens to ${site.address.streetAddress}, ${site.address.addressLocality}. Book a table for lunch or dinner.`,
+  description: `Royal Indian dining and reimagined pub classics in Earlswood, Redhill. NALA by Joshua Tree brings the dishes of India’s royal kitchens to ${site.address.streetAddress}, ${site.address.addressLocality}. Book a table for lunch, dinner or Sunday with the family.`,
   applicationName: site.name,
   openGraph: {
     type: "website",

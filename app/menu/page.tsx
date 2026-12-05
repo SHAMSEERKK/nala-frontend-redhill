@@ -23,7 +23,7 @@ import tandoori from "@/public/images/menu/sketch-tandoori.png";
 
 export const metadata: Metadata = {
   title: "Menu",
-  description: "The NALA menu: Kerala curries, biryanis, dosas and tandoori, with the pub classics reimagined.",
+  description: "The NALA menu in Earlswood, Redhill: Kerala curries, biryanis, dosas and tandoori, with the pub classics reimagined.",
   alternates: { canonical: "/menu" },
 };
 

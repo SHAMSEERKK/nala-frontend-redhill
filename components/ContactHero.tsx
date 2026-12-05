@@ -65,7 +65,7 @@ export default function ContactHero() {
           <p className={label}>Opening Hours</p>
           <p className="mt-2 text-16 text-white">{details.days}</p>
           <p className="mt-1 text-14 text-sand">
-            Lunch {details.lunch} &middot; Dinner {details.dinner}
+            Lunch: {details.lunch} &middot; Dinner: {details.dinner}
           </p>
         </div>
       </div>

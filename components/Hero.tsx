@@ -76,7 +76,7 @@ export default function Hero() {
         <div className="max-w-[34rem] lg:max-w-[36rem]">
           {/* gold on forest-deep is 4.6:1, enough for small text */}
           <p data-reveal="rise" className="mb-2 text-11 leading-none font-medium tracking-widest text-gold uppercase">
-            Royal Indian Cuisine
+            Royal Indian Dining · Earlswood, Redhill
           </p>
           <h1
             data-reveal="lines"
@@ -89,7 +89,7 @@ export default function Hero() {
           {/* non-breaking spaces keep each em dash off the start of a line */}
           <p data-reveal="lines" className="mt-4 max-w-[27rem] text-16 leading-[1.5] text-pretty text-sand">
             Rooted in the legend of King Nala&nbsp;— warrior, master chef and symbol of divine hospitality&nbsp;—
-            NALA brings royal Indian cuisine to the modern table.
+            NALA brings royal Indian cuisine and reimagined pub classics to Earlswood, Redhill.
           </p>
           {/* the site's standard buttons: solid gold, then gold outline */}
           <div data-reveal="rise" className="mt-7 flex flex-wrap items-center gap-3">

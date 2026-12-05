@@ -88,10 +88,15 @@ export default function SignatureDishes() {
           </div>
         </div>
 
-        {/* arched windows two abreast, like a palace arcade; desktop keeps them clear of the copy */}
-        <ul className="grid gap-16 sm:grid-cols-2 sm:gap-x-10 lg:col-span-6 lg:col-start-7 lg:gap-y-20">
+        {/* arched windows two abreast, like a palace arcade; desktop keeps them clear of the copy. On phones
+            each dish is one tight block (photo, then its own name and description), narrowed so it fits on
+            screen together, with a wide gap and a hairline before the next, so no photo reads as the dish above */}
+        <ul className="grid gap-y-24 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:col-span-6 lg:col-start-7 lg:gap-y-20">
           {dishes.map((dish, i) => (
-            <li key={dish.name}>
+            <li
+              key={dish.name}
+              className="mx-auto w-full max-w-76 max-sm:[&:not(:first-child)]:border-t max-sm:[&:not(:first-child)]:border-gold/15 max-sm:[&:not(:first-child)]:pt-16 sm:max-w-none"
+            >
               {/* inset by the outline's offset, so the gold line stays inside the column */}
               <div className="relative m-3">
                 <svg
@@ -108,15 +113,15 @@ export default function SignatureDishes() {
                   <div className="relative aspect-3/4 bg-surface [clip-path:url(#dish-arch)]">
                     <Image
                       src={dish.image}
-                      alt=""
+                      alt={dish.name}
                       fill
-                      sizes="(min-width: 1024px) 19vw, (min-width: 640px) 39vw, 86vw"
+                      sizes="(min-width: 1024px) 19vw, (min-width: 640px) 39vw, 19rem"
                       className="object-cover object-[50%_60%] motion-safe:animate-settle"
                     />
                   </div>
                 </div>
               </div>
-              <div data-reveal="rise" className="mt-8 px-3 text-center">
+              <div data-reveal="rise" className="mt-6 px-3 text-center sm:mt-8">
                 <p className="text-11 font-medium tracking-widest text-gold uppercase">
                   <span className="tabular-nums">{pad(i + 1)}</span> · {dish.origin}
                 </p>
