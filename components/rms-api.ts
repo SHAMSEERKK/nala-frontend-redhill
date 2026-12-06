@@ -92,7 +92,7 @@ export class BookingApiError extends Error {
 
 const unreachable = "We couldn’t reach our booking system. Please try again, or call us to book.";
 
-async function request<T>(path: string, init: RequestInit & { signal?: AbortSignal } = {}): Promise<T> {
+export async function request<T>(path: string, init: RequestInit & { signal?: AbortSignal } = {}): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${baseUrl}${path}`, {

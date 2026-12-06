@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import EventsCarousel from "@/components/EventsCarousel";
 import Faq from "@/components/Faq";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
@@ -25,6 +26,7 @@ export default function Home() {
       <Welcome />
       <TheBar />
       <MusicNights />
+      <EventsCarousel />
       <SignatureDishes />
       <MenuPreview />
       <Reservation />
