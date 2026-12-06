@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist, Yeseva_One } from "next/font/google";
 import BookingDialog from "@/components/BookingDialog";
@@ -59,7 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </CartDrawer>
         </BookingDialog>
-        <RevealController />
+        <Suspense>
+          <RevealController />
+        </Suspense>
       </body>
     </html>
   );

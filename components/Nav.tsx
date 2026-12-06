@@ -14,6 +14,7 @@ const links = [
   { href: "/menu", label: "Menu" },
   { href: orderPath, label: "Order Online" },
   { href: "/#bar", label: "The Bar", tablet: false },
+  { href: "/#events", label: "Events", tablet: false },
   { href: "/contact", label: "Contact", rest: " Us" },
 ];
 
