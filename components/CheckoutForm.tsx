@@ -8,7 +8,7 @@ import CheckoutSummary from "./CheckoutSummary";
 import { Arrow, ConfirmationPending, goldButton } from "./Confirmation";
 import { errorText, fieldLabel, input, label, textarea } from "./form-styles";
 import { currency } from "./menu-data";
-import { orderConfirmedPath, orderHandoff, orderPath, reloadMenu, type PlacedOrder } from "./order-data";
+import { bestOffer, orderConfirmedPath, orderHandoff, orderPath, reloadMenu, type PlacedOrder } from "./order-data";
 import { BookingApiError, branchId, placeOrder as submitOrder, type PaymentOption } from "./rms-api";
 import RoyalFrame from "./RoyalFrame";
 
@@ -173,7 +173,10 @@ export default function CheckoutForm() {
   const method: PaymentOption = payWith && paymentOptions.includes(payWith) ? payWith : (paymentOptions[0] ?? "pay_on_delivery");
   const deliveryFee = settings?.deliveryFee ?? 0;
   const deliveryMinimum = settings?.deliveryMinimum ?? 0;
-  const total = subtotal + deliveryFee;
+  // the offer the server will apply (it has the final say; the confirmation shows its figures)
+  const deal = bestOffer(settings?.offers ?? [], subtotal, deliveryFee);
+  const discount = deal?.amount ?? 0;
+  const total = subtotal + deliveryFee - discount;
   const shortfall = pennies(deliveryMinimum - subtotal);
   const short = shortfall > 0;
 
@@ -266,6 +269,8 @@ export default function CheckoutForm() {
         })),
         subtotal: Number(saved.subtotal),
         deliveryFee: Number(saved.delivery_fee),
+        discount: Number(saved.discount ?? 0),
+        offerName: saved.offer_name ?? "",
         total: Number(saved.total),
         payment: settings?.payment ?? "",
       };
@@ -313,7 +318,7 @@ export default function CheckoutForm() {
     }
   }
 
-  const summary = { lines, subtotal, deliveryFee, total, disabled: !!placed };
+  const summary = { lines, subtotal, deliveryFee, discount, offerName: deal?.name ?? "", total, disabled: !!placed };
   const placeLabel =
     method === "card_online" ? (placed ? "Opening payment…" : "Continue to payment") : placed ? "Placing order…" : "Place order";
   // the reason Place order can't be used yet, read out with the button (one for each layout)

@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { createHandoff } from "./handoff";
 import { menu as printedMenu, type Diet } from "./menu-data";
-import { BookingApiError, branchId, fetchMenu, type Menu, type OrderStatus, type PaymentOption } from "./rms-api";
+import { BookingApiError, branchId, fetchMenu, type Menu, type MenuOffer, type OrderStatus, type PaymentOption } from "./rms-api";
 
 // Online ordering (delivery): the branch's menu from the restaurant's system as things you can add
 // to a cart, its delivery settings, and the placed order handed from checkout to its thank-you
@@ -129,6 +129,8 @@ export type OrderSettings = {
   closedMessage: string;
   /** how the guest may pay, in the restaurant's order of preference */
   paymentOptions: PaymentOption[];
+  /** whole-order deals on today */
+  offers: MenuOffer[];
   deliveryFee: number;
   /** smallest subtotal accepted */
   deliveryMinimum: number;
@@ -208,6 +210,7 @@ function fromApi(menu: Menu): { courses: OrderCourse[]; catalog: Map<string, Ord
     accepting: menu.accepting_orders,
     closedMessage: menu.closed_message ?? "",
     paymentOptions: menu.payment_options?.length ? menu.payment_options : ["pay_on_delivery"],
+    offers: menu.offers ?? [],
     deliveryFee: Number(menu.delivery_fee),
     deliveryMinimum: Number(menu.minimum_order),
     maxQuantity: menu.max_quantity_per_item,
@@ -299,6 +302,27 @@ export type PlacedOrder = {
   payment: string;
   /** paid online by card (Stripe) */
   paidOnline?: boolean;
+  /** taken off by an offer, and its name */
+  discount?: number;
+  offerName?: string;
 };
+
+/** The offer that saves the most on this order, as the server will work it out (it decides). */
+export function bestOffer(offers: MenuOffer[], subtotal: number, deliveryFee: number) {
+  let best: { name: string; amount: number } | null = null;
+  for (const offer of offers) {
+    if (subtotal < Number(offer.min_subtotal)) continue;
+    const value = Number(offer.value);
+    const raw =
+      offer.kind === "free_delivery"
+        ? deliveryFee
+        : offer.kind === "percent_off"
+          ? Math.round(subtotal * value) / 100
+          : value;
+    const amount = Math.max(0, Math.min(raw, subtotal + deliveryFee));
+    if (amount > 0 && (!best || amount > best.amount)) best = { name: offer.name, amount };
+  }
+  return best;
+}
 
 export const orderHandoff = createHandoff<PlacedOrder>("nala:order");

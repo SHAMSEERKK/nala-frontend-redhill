@@ -192,6 +192,14 @@ export type MenuProduct = {
 /** card_online: pay now by card on Stripe's page; pay_on_delivery: card or cash at the door */
 export type PaymentOption = "card_online" | "pay_on_delivery";
 
+/** a whole-order deal; the server applies the best one when the order is placed */
+export type MenuOffer = {
+  name: string;
+  kind: "percent_off" | "amount_off" | "free_delivery";
+  value: string;
+  min_subtotal: string;
+};
+
 export type Menu = {
   currency: string;
   accepting_orders: boolean;
@@ -203,6 +211,8 @@ export type Menu = {
   payment_note: string;
   /** how guests may pay; missing on older servers: pay on delivery only */
   payment_options?: PaymentOption[];
+  /** missing on older servers: no offers */
+  offers?: MenuOffer[];
   categories: { id: string; name: string; description: string; items: MenuProduct[] }[];
 };
 
@@ -232,6 +242,9 @@ export type ApiOrder = {
   items: { name: string; variant_name: string; quantity: number; unit_price: string; line_total: string }[];
   subtotal: string;
   delivery_fee: string;
+  /** taken off by an offer (missing on older servers) */
+  discount?: string;
+  offer_name?: string;
   total: string;
   currency: string;
   payment_method: string;

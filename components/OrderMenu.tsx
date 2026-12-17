@@ -248,6 +248,15 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
               </button>
             </div>
           )}
+          {settings && settings.accepting && settings.offers.length > 0 && (
+            <ul aria-label="Offers" className="mt-8 border-l-2 border-gold pl-4 text-16 text-pretty text-white">
+              {settings.offers.map((offer) => (
+                <li key={offer.name}>
+                  <span className="text-gold">Offer:</span> {offer.name}
+                </li>
+              ))}
+            </ul>
+          )}
           {settings && !settings.accepting && (
             <p role="status" className="mt-8 border-l-2 border-gold pl-4 text-16 text-pretty text-white">
               {settings.closedMessage ||

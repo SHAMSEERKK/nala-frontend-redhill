@@ -14,6 +14,9 @@ type CheckoutSummaryProps = {
   lines: CartLine[];
   subtotal: number;
   deliveryFee: number;
+  /** taken off by an offer, and its name */
+  discount?: number;
+  offerName?: string;
   total: number;
   /** phones and tablets: folded away behind an "Order summary" bar, closed to begin with */
   collapsible?: boolean;
@@ -33,6 +36,8 @@ export default function CheckoutSummary({
   lines,
   subtotal,
   deliveryFee,
+  discount = 0,
+  offerName = "",
   total,
   collapsible = false,
   disabled = false,
@@ -114,6 +119,12 @@ export default function CheckoutSummary({
           <dt className="text-sand">Delivery</dt>
           <dd className="text-white tabular-nums">{currency.format(deliveryFee)}</dd>
         </div>
+        {discount > 0 && (
+          <div className="flex items-baseline justify-between gap-6 py-1">
+            <dt className="text-gold">{offerName || "Offer"}</dt>
+            <dd className="text-gold tabular-nums">−{currency.format(discount)}</dd>
+          </div>
+        )}
         <div className="mt-3 flex items-baseline justify-between gap-6 border-t border-gold/25 pt-4">
           <dt className={label}>Total</dt>
           <dd className="text-20 font-medium tracking-wide text-white tabular-nums">{currency.format(total)}</dd>
