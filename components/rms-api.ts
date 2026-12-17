@@ -192,6 +192,8 @@ export type MenuProduct = {
 export type Menu = {
   currency: string;
   accepting_orders: boolean;
+  /** why ordering is closed, e.g. "… We take orders again tomorrow at 12:00." (blank when open) */
+  closed_message?: string;
   delivery_fee: string;
   minimum_order: string;
   max_quantity_per_item: number;

@@ -123,8 +123,10 @@ export type OrderCourse = {
 
 export type OrderSettings = {
   currency: string;
-  /** false: the restaurant has paused online ordering */
+  /** false: the restaurant has paused online ordering, or it's outside the order hours */
   accepting: boolean;
+  /** what to tell the guest when ordering is closed */
+  closedMessage: string;
   deliveryFee: number;
   /** smallest subtotal accepted */
   deliveryMinimum: number;
@@ -202,6 +204,7 @@ function fromApi(menu: Menu): { courses: OrderCourse[]; catalog: Map<string, Ord
   const settings: OrderSettings = {
     currency: menu.currency,
     accepting: menu.accepting_orders,
+    closedMessage: menu.closed_message ?? "",
     deliveryFee: Number(menu.delivery_fee),
     deliveryMinimum: Number(menu.minimum_order),
     maxQuantity: menu.max_quantity_per_item,

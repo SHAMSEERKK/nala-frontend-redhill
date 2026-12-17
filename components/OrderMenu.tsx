@@ -250,7 +250,8 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
           )}
           {settings && !settings.accepting && (
             <p role="status" className="mt-8 border-l-2 border-gold pl-4 text-16 text-pretty text-white">
-              We&rsquo;re not taking online orders right now. You can still browse the menu, or call us to order.
+              {settings.closedMessage ||
+                "We’re not taking online orders right now. You can still browse the menu, or call us to order."}
             </p>
           )}
           {filtering && (
