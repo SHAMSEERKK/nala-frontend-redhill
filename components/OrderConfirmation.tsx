@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { DishThumb, ThumbArch } from "./DishThumb";
 import Confirmation, { Arrow, CallUs, ConfirmationPending, goldButton, outlineButton } from "./Confirmation";
+import { useEffect } from "react";
+import { clearCart } from "./cart";
 import { itemCount } from "./FloatingCart";
 import { useHandoff } from "./handoff";
 import { currency } from "./menu-data";
@@ -16,6 +18,11 @@ const thumbClip = "receipt-thumb-arch";
 // The order thank-you page's content: the order checkout just handed over, read back as a receipt.
 export default function OrderConfirmation() {
   const order = useHandoff(orderHandoff);
+
+  // back from paying on Stripe's page: the order is paid for, so the cart can go
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("payment") === "success") clearCart();
+  }, []);
 
   if (order === undefined) return <ConfirmationPending />;
 
@@ -68,7 +75,8 @@ export default function OrderConfirmation() {
       title={`Thank you, ${order.name.trim().split(/\s+/)[0]}.`}
       intro={
         <>
-          Your order <span className="whitespace-nowrap text-white">{order.reference}</span> is with the restaurant.
+          {order.paidOnline ? "Thank you for paying. Your order " : "Your order "}
+          <span className="whitespace-nowrap text-white">{order.reference}</span> is with the restaurant.
           We&rsquo;ve emailed you a confirmation with a private link to follow it.
         </>
       }
@@ -87,7 +95,7 @@ export default function OrderConfirmation() {
     >
       <div className="mt-8">
         {order.trackingToken ? (
-          <LiveProgress token={order.trackingToken} initial={order.status} />
+          <LiveProgress token={order.trackingToken} initial={order.paidOnline ? "new" : order.status} />
         ) : (
           <OrderStatusSteps status={order.status} />
         )}
@@ -168,5 +176,11 @@ export default function OrderConfirmation() {
 function LiveProgress({ token, initial }: { token: string; initial: OrderStatus }) {
   const tracked = useTrackedOrder(token);
   const order = tracked.state === "ready" ? tracked.order : null;
-  return <OrderStatusSteps status={order?.status ?? initial} reason={order?.cancellation_reason} />;
+  return (
+    <OrderStatusSteps
+      status={order?.status ?? initial}
+      reason={order?.cancellation_reason}
+      paidOnline={order?.payment_method === "card_online"}
+    />
+  );
 }

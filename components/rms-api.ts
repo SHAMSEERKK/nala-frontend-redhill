@@ -189,6 +189,9 @@ export type MenuProduct = {
   variants: MenuVariant[];
 };
 
+/** card_online: pay now by card on Stripe's page; pay_on_delivery: card or cash at the door */
+export type PaymentOption = "card_online" | "pay_on_delivery";
+
 export type Menu = {
   currency: string;
   accepting_orders: boolean;
@@ -198,6 +201,8 @@ export type Menu = {
   minimum_order: string;
   max_quantity_per_item: number;
   payment_note: string;
+  /** how guests may pay; missing on older servers: pay on delivery only */
+  payment_options?: PaymentOption[];
   categories: { id: string; name: string; description: string; items: MenuProduct[] }[];
 };
 
@@ -209,7 +214,10 @@ export type OrderStatus =
   | "out_for_delivery"
   | "completed"
   | "rejected"
-  | "cancelled";
+  | "cancelled"
+  // paying online: waiting for the card payment, or the guest left without paying
+  | "awaiting_payment"
+  | "payment_abandoned";
 
 export type ApiOrder = {
   reference: string;
@@ -232,6 +240,8 @@ export type ApiOrder = {
   branch: { name: string; phone: string; timezone: string };
   /** placed order only: the order's private tracking token (also in the confirmation email) */
   tracking_token?: string | null;
+  /** paying online: Stripe's payment page to send the guest to (the order is placed once paid) */
+  payment_url?: string | null;
 };
 
 /** This website's branch menu: categories, products, options, delivery fee and minimum. */
@@ -248,6 +258,7 @@ export const placeOrder = (
     customer_phone: string;
     delivery_address: string;
     customer_notes?: string;
+    payment_method?: PaymentOption;
   },
   idempotencyKey: string,
 ) =>

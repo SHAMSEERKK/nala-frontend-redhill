@@ -106,7 +106,11 @@ export default function TrackOrder() {
       }
     >
       <div className="mt-8">
-        <OrderStatusSteps status={order.status} reason={order.cancellation_reason} />
+        <OrderStatusSteps
+          status={order.status}
+          reason={order.cancellation_reason}
+          paidOnline={order.payment_method === "card_online"}
+        />
       </div>
 
       <section aria-labelledby="tracked-items" className="relative mt-8 border border-gold/40 px-5 py-6 text-left sm:px-7">

@@ -10,7 +10,8 @@ export const trackPath = "/track-order";
 /** The tracking link: the token after "#", so it's never sent to a server or kept in its logs. */
 export const trackHref = (token: string) => `${trackPath}#${token}`;
 
-const finished = (status: OrderStatus) => status === "completed" || status === "rejected" || status === "cancelled";
+const finished = (status: OrderStatus) =>
+  status === "completed" || status === "rejected" || status === "cancelled" || status === "payment_abandoned";
 
 export type Tracked =
   | { state: "loading" }
@@ -70,12 +71,35 @@ const steps: { status: OrderStatus; label: string }[] = [
 ];
 
 /** The order's progress as the restaurant updates it; a cancelled or rejected order says why. */
-export function OrderStatusSteps({ status, reason = "" }: { status: OrderStatus; reason?: string }) {
+export function OrderStatusSteps({
+  status,
+  reason = "",
+  paidOnline = false,
+}: {
+  status: OrderStatus;
+  reason?: string;
+  paidOnline?: boolean;
+}) {
+  if (status === "payment_abandoned") {
+    return (
+      <p role="status" className="text-left text-16 text-pretty">
+        This order wasn&rsquo;t paid for, so it hasn&rsquo;t been placed. Nothing has been charged.
+      </p>
+    );
+  }
+  if (status === "awaiting_payment") {
+    return (
+      <p role="status" className="text-left text-16 text-pretty">
+        Confirming your payment&hellip; this usually takes a few seconds.
+      </p>
+    );
+  }
   if (status === "rejected" || status === "cancelled") {
     return (
       <p role="status" className="border-l-2 border-red-300 pl-4 text-left text-16 text-pretty text-white">
         Sorry, the restaurant {status === "rejected" ? "couldn’t accept" : "has cancelled"} this order
-        {reason ? `: ${reason}` : "."} Nothing has been charged. Please call us if you have any questions.
+        {reason ? `: ${reason}` : "."} {paidOnline ? "Your card payment is refunded in full." : "Nothing has been charged."} Please call us if you have any
+        questions.
       </p>
     );
   }

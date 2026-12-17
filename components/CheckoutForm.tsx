@@ -9,7 +9,7 @@ import { Arrow, ConfirmationPending, goldButton } from "./Confirmation";
 import { errorText, fieldLabel, input, label, textarea } from "./form-styles";
 import { currency } from "./menu-data";
 import { orderConfirmedPath, orderHandoff, orderPath, reloadMenu, type PlacedOrder } from "./order-data";
-import { BookingApiError, branchId, placeOrder as submitOrder } from "./rms-api";
+import { BookingApiError, branchId, placeOrder as submitOrder, type PaymentOption } from "./rms-api";
 import RoyalFrame from "./RoyalFrame";
 
 type Field = "name" | "email" | "whatsapp" | "address";
@@ -61,6 +61,15 @@ export default function CheckoutForm() {
   const orderKey = useRef<string | null>(null);
   const [submitError, setSubmitError] = useState("");
   const hadLines = useRef(false);
+  const [payWith, setPayWith] = useState<PaymentOption | null>(null);
+
+  // back from Stripe's payment page without paying: the order wasn't placed, and the cart is as it was
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("payment") !== "cancelled") return;
+    setSubmitError("Your payment was cancelled, so your order hasn’t been placed. You can try again below.");
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
 
   // This page stays mounted, hidden, while other pages are open (Cache Components keeps it for the back
   // button), and its effects run again when it's shown. Leave focus where it is then: forget a field
@@ -160,6 +169,8 @@ export default function CheckoutForm() {
     );
   }
 
+  const paymentOptions: PaymentOption[] = settings?.paymentOptions ?? ["pay_on_delivery"];
+  const method: PaymentOption = payWith && paymentOptions.includes(payWith) ? payWith : (paymentOptions[0] ?? "pay_on_delivery");
   const deliveryFee = settings?.deliveryFee ?? 0;
   const deliveryMinimum = settings?.deliveryMinimum ?? 0;
   const total = subtotal + deliveryFee;
@@ -231,6 +242,7 @@ export default function CheckoutForm() {
           customer_email: email,
           customer_phone: whatsapp,
           delivery_address: tidyAddress(address),
+          payment_method: method,
         },
         orderKey.current,
       );
@@ -257,6 +269,14 @@ export default function CheckoutForm() {
         total: Number(saved.total),
         payment: settings?.payment ?? "",
       };
+      if (saved.payment_url) {
+        // paying online: the thank-you page opens on the way back from Stripe, and the cart is
+        // emptied there (a guest who cancels comes back to it as it was)
+        orderHandoff.store({ ...order, paidOnline: true });
+        orderKey.current = null;
+        window.location.assign(saved.payment_url);
+        return;
+      }
       orderHandoff.store(order);
       orderKey.current = null;
       clearCart();
@@ -294,7 +314,8 @@ export default function CheckoutForm() {
   }
 
   const summary = { lines, subtotal, deliveryFee, total, disabled: !!placed };
-  const placeLabel = placed ? "Placing order…" : "Place order";
+  const placeLabel =
+    method === "card_online" ? (placed ? "Opening payment…" : "Continue to payment") : placed ? "Placing order…" : "Place order";
   // the reason Place order can't be used yet, read out with the button (one for each layout)
   const shortfallNote = (layout: "phone" | "desktop") =>
     short && (
@@ -435,10 +456,35 @@ export default function CheckoutForm() {
             </div>
           </fieldset>
 
-          <p className="mt-6 flex items-center gap-3 text-14 text-pretty text-sand">
-            <span aria-hidden className="size-1.5 shrink-0 rotate-45 bg-gold" />
-            {settings?.payment}
-          </p>
+          {paymentOptions.length > 1 ? (
+            <fieldset className="mt-6">
+              <legend className={label}>How would you like to pay?</legend>
+              <div className="mt-3 grid gap-2">
+                {paymentOptions.map((option) => (
+                  <label key={option} className="flex items-center gap-3 text-14 text-pretty text-sand cursor-pointer">
+                    <input
+                      type="radio"
+                      name="payment_method"
+                      value={option}
+                      checked={method === option}
+                      onChange={() => {
+                        setPayWith(option);
+                      }}
+                      className="size-4 shrink-0 accent-gold"
+                    />
+                    {option === "card_online"
+                      ? "Pay now by card, Apple Pay or Google Pay"
+                      : settings?.payment || "Pay by card or cash when your order arrives"}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : (
+            <p className="mt-6 flex items-center gap-3 text-14 text-pretty text-sand">
+              <span aria-hidden className="size-1.5 shrink-0 rotate-45 bg-gold" />
+              {method === "card_online" ? "You pay securely by card on the next step." : settings?.payment}
+            </p>
+          )}
           {/* the privacy notice where the details are collected; new tab, so the order isn't lost */}
           <p className="mt-3 text-12 leading-[1.5] text-pretty text-sand/70">
             We use your details only to deliver your order and keep you updated about it. See our{" "}

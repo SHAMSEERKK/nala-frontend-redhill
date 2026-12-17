@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { createHandoff } from "./handoff";
 import { menu as printedMenu, type Diet } from "./menu-data";
-import { BookingApiError, branchId, fetchMenu, type Menu, type OrderStatus } from "./rms-api";
+import { BookingApiError, branchId, fetchMenu, type Menu, type OrderStatus, type PaymentOption } from "./rms-api";
 
 // Online ordering (delivery): the branch's menu from the restaurant's system as things you can add
 // to a cart, its delivery settings, and the placed order handed from checkout to its thank-you
@@ -127,6 +127,8 @@ export type OrderSettings = {
   accepting: boolean;
   /** what to tell the guest when ordering is closed */
   closedMessage: string;
+  /** how the guest may pay, in the restaurant's order of preference */
+  paymentOptions: PaymentOption[];
   deliveryFee: number;
   /** smallest subtotal accepted */
   deliveryMinimum: number;
@@ -205,6 +207,7 @@ function fromApi(menu: Menu): { courses: OrderCourse[]; catalog: Map<string, Ord
     currency: menu.currency,
     accepting: menu.accepting_orders,
     closedMessage: menu.closed_message ?? "",
+    paymentOptions: menu.payment_options?.length ? menu.payment_options : ["pay_on_delivery"],
     deliveryFee: Number(menu.delivery_fee),
     deliveryMinimum: Number(menu.minimum_order),
     maxQuantity: menu.max_quantity_per_item,
@@ -294,6 +297,8 @@ export type PlacedOrder = {
   deliveryFee: number;
   total: number;
   payment: string;
+  /** paid online by card (Stripe) */
+  paidOnline?: boolean;
 };
 
 export const orderHandoff = createHandoff<PlacedOrder>("nala:order");
