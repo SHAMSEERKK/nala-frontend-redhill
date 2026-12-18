@@ -19,7 +19,7 @@ import { DishThumb, ThumbArch } from "./DishThumb";
 import FloatingCart, { itemCount } from "./FloatingCart";
 import { label } from "./form-styles";
 import { currency } from "./menu-data";
-import { checkoutPath, itemLabel, orderPath, type OrderSettings } from "./order-data";
+import { checkoutPath, itemLabel, orderPath, waysToPay, type OrderSettings } from "./order-data";
 import { lotusPaths, lotusViewBox } from "./pattern-paths";
 import QuantityStepper from "./QuantityStepper";
 
@@ -40,7 +40,7 @@ function DeliveryNote({ subtotal, settings: orderSettings }: { subtotal: number;
       <p>
         Delivery {amount(orderSettings.deliveryFee)} · minimum order {amount(orderSettings.deliveryMinimum)}
       </p>
-      <p className="text-sand/80">{orderSettings.payment}</p>
+      <p className="text-sand/80">{waysToPay(orderSettings)}</p>
       {short > 0 && (
         <div className="mt-3">
           <p className="flex items-center gap-2.5 text-white">

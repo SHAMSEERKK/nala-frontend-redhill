@@ -168,7 +168,7 @@ export default function OrderConfirmation() {
           </div>
         </dl>
 
-        <p className="mt-4 border-t border-gold/10 pt-4 text-14 text-pretty text-sand">{order.payment}</p>
+        <p className="mt-4 border-t border-gold/10 pt-4 text-14 text-pretty text-sand">{order.paidOnline ? "Paid online by card, thank you." : order.payment}</p>
       </section>
 
       <p className="mt-6 text-14 text-pretty text-sand">

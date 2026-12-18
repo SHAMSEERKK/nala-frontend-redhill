@@ -139,6 +139,16 @@ export type OrderSettings = {
   payment: string;
 };
 
+/** How guests can pay, as one sentence: online by card when the branch takes it, and its own
+ * pay-on-delivery note ("Pay by cash when your order arrives."). */
+export function waysToPay({ paymentOptions, payment }: OrderSettings): string {
+  if (!paymentOptions.includes("card_online")) return payment;
+  if (!paymentOptions.includes("pay_on_delivery")) return "Pay securely online by card.";
+  return payment.startsWith("Pay ")
+    ? `Pay online by card, or ${payment.charAt(0).toLowerCase()}${payment.slice(1)}`
+    : `Pay online by card at checkout. ${payment}`.trim();
+}
+
 // placeholder — confirm with NALA: dishes the printed menu leaves unmarked, though plainly meat- and
 // fish-free by their names. They pass the Vegetarian filter alongside those marked Veg or Vegan.
 const alsoVegetarian = new Set([
