@@ -8,7 +8,6 @@ import { Chilli } from "./MenuDish";
 import { currency } from "./menu-data";
 import OrderCategories from "./OrderCategories";
 import { miles, reloadMenu, useOrderMenu, waysToPay, type OrderCourse, type OrderDishData, type OrderItem } from "./order-data";
-import PostcodeCheck from "./PostcodeCheck";
 import OrderDish, { DishArch } from "./OrderDish";
 import { useRevealReady } from "./RevealController";
 
@@ -144,7 +143,6 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
               {settings &&
                 `Delivery is ${amount(settings.deliveryFee)} on orders of ${amount(settings.deliveryMinimum)} or more${settings.deliveryRadius ? `, within ${miles(settings.deliveryRadius)} of the restaurant` : ""}. ${waysToPay(settings)}`}
             </p>
-            {settings?.deliveryRadius ? <PostcodeCheck /> : null}
             <p data-reveal="rise" className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-12 text-sand">
               <span className="flex items-center gap-2">
                 <Chilli className="size-3 text-gold" />

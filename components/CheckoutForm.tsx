@@ -6,16 +6,18 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { clearCart, useCart, type CartLine } from "./cart";
 import CheckoutSummary from "./CheckoutSummary";
 import { Arrow, ConfirmationPending, goldButton } from "./Confirmation";
-import DeliveryNotice, { postcodeIn } from "./DeliveryNotice";
+import { postcodeIn, useDeliveryCheck, withoutPostcode } from "./delivery-check";
 import { errorText, fieldLabel, input, label, textarea } from "./form-styles";
 import { currency } from "./menu-data";
-import { bestOffer, orderConfirmedPath, orderHandoff, orderPath, reloadMenu, type PlacedOrder } from "./order-data";
+import { bestOffer, miles, orderConfirmedPath, orderHandoff, orderPath, reloadMenu, type PlacedOrder } from "./order-data";
 import { BookingApiError, branchId, placeOrder as submitOrder, type PaymentOption } from "./rms-api";
 import RoyalFrame from "./RoyalFrame";
 
-type Field = "name" | "email" | "whatsapp" | "address";
+type Field = "postcode" | "address" | "name" | "email" | "whatsapp";
 // the order the fields appear in, so the first one with a problem gets the focus
-const fields: Field[] = ["name", "email", "whatsapp", "address"];
+const fields: Field[] = ["postcode", "address", "name", "email", "whatsapp"];
+// refusals about where the address is, shown on the postcode when it has its own field
+const postcodeCodes = new Set(["out_of_area", "postcode_not_found", "postcode_required"]);
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // a full UK postcode anywhere in the address (the restaurant's system checks it's close enough)
@@ -62,8 +64,12 @@ export default function CheckoutForm() {
   const orderKey = useRef<string | null>(null);
   const [submitError, setSubmitError] = useState("");
   const hadLines = useRef(false);
-  // the postcode in the address so far, checked against the delivery distance as soon as it's complete
-  const [postcode, setPostcode] = useState<string | null>(null);
+  // with a delivery limit: the guest's postcode, checked as soon as it's complete; the address opens after
+  const radius = cart.settings?.deliveryRadius ?? null;
+  const [postcodeText, setPostcodeText] = useState("");
+  const postcode = postcodeIn(postcodeText);
+  const delivery = useDeliveryCheck(postcode, radius);
+  const addressOpen = radius === null || delivery?.status === "delivers" || delivery?.status === "unknown";
   const [payWith, setPayWith] = useState<PaymentOption | null>(null);
 
   // back from Stripe's payment page without paying: the order wasn't placed, and the cart is as it was
@@ -213,8 +219,21 @@ export default function CheckoutForm() {
     if (!/^\+?[\d\s()-]+$/.test(whatsapp) || digits.length < 10 || digits.length > 15) {
       next.whatsapp = "Please enter your WhatsApp number, with at least 10 digits.";
     }
-    // no postcode format check for now (2026-12-01): just a complete address
-    if (address.length < 10) next.address = "Please enter your full delivery address.";
+    if (radius === null) {
+      // no delivery limit: just a complete address
+      if (address.length < 10) next.address = "Please enter your full delivery address.";
+    } else if (!addressOpen) {
+      next.postcode = !postcode
+        ? "Please enter your full postcode."
+        : (delivery?.message ?? "We’re still checking your postcode. Please try again in a moment.");
+    } else {
+      const other = postcodeIn(address);
+      if (other && other !== postcode) {
+        next.address = `The postcode here (${other}) is different from the one above.`;
+      } else if (withoutPostcode(address).trim().length < 5) {
+        next.address = "Please enter your house number, street and town.";
+      }
+    }
     setErrors(next);
 
     const first = fields.find((field) => next[field]);
@@ -247,7 +266,7 @@ export default function CheckoutForm() {
           customer_name: name,
           customer_email: email,
           customer_phone: whatsapp,
-          delivery_address: tidyAddress(address),
+          delivery_address: tidyAddress(radius === null ? address : `${withoutPostcode(address)}\n${postcode}`),
           payment_method: method,
         },
         orderKey.current,
@@ -310,7 +329,7 @@ export default function CheckoutForm() {
       if (nameError) fieldErrors.name = nameError;
       if (emailError) fieldErrors.email = emailError;
       if (phoneError) fieldErrors.whatsapp = phoneError;
-      if (addressError) fieldErrors.address = addressError;
+      if (addressError) fieldErrors[radius !== null && postcodeCodes.has(error.code) ? "postcode" : "address"] = addressError;
       const firstField = fields.find((field) => fieldErrors[field]);
       if (firstField) {
         setErrors(fieldErrors);
@@ -407,6 +426,60 @@ export default function CheckoutForm() {
               Delivery details
             </p>
             <div className="relative mt-5 grid gap-5 sm:grid-cols-2 sm:gap-x-6">
+              {/* a branch with a delivery limit asks for the postcode first, and for the rest of the
+                  address once it's close enough */}
+              {radius !== null && (
+                <div className="sm:col-span-2">
+                  <label htmlFor={`${id}-postcode`} className={fieldLabel}>
+                    Your postcode
+                  </label>
+                  <input
+                    {...field("postcode", true)}
+                    value={postcodeText}
+                    onChange={(e) => {
+                      setPostcodeText(e.target.value);
+                    }}
+                    onKeyDown={(e) => {
+                      // Enter here would try to place the order; the postcode checks itself
+                      if (e.key === "Enter") e.preventDefault();
+                    }}
+                    autoComplete="postal-code"
+                    autoCapitalize="characters"
+                    spellCheck={false}
+                    maxLength={10}
+                    className={`${input} ${fieldScroll} uppercase sm:max-w-60`}
+                  />
+                  <p id={`${id}-postcode-hint`} className={hint}>
+                    We deliver within {miles(radius)} of the restaurant.
+                  </p>
+                  {message("postcode")}
+                  <div role="status">
+                    {errors.postcode || !postcode ? null : !delivery ? (
+                      <p className="mt-1.5 text-14 text-sand">Checking…</p>
+                    ) : delivery.status === "refused" ? (
+                      <p className={errorText}>{delivery.message}</p>
+                    ) : delivery.status === "delivers" ? (
+                      <p className="mt-1.5 text-14 text-gold">Yes, we deliver to {postcode}. Please enter your address below.</p>
+                    ) : null}
+                  </div>
+                </div>
+              )}
+              {/* hidden, not removed, so an address already typed survives a change of postcode */}
+              <div hidden={!addressOpen} className="sm:col-span-2">
+                <label htmlFor={`${id}-address`} className={fieldLabel}>
+                  Delivery address
+                </label>
+                <textarea
+                  {...field("address", true)}
+                  rows={3}
+                  autoComplete="street-address"
+                  className={`${textarea} ${fieldScroll}`}
+                />
+                <p id={`${id}-address-hint`} className={hint}>
+                  {radius === null ? "House number, street, town and postcode." : "House number, street and town."}
+                </p>
+                {message("address")}
+              </div>
               <div className="sm:col-span-2">
                 <label htmlFor={`${id}-name`} className={fieldLabel}>
                   Name
@@ -445,25 +518,6 @@ export default function CheckoutForm() {
                   We&rsquo;ll send updates about your order here.
                 </p>
                 {message("whatsapp")}
-              </div>
-              <div className="sm:col-span-2">
-                <label htmlFor={`${id}-address`} className={fieldLabel}>
-                  Delivery address
-                </label>
-                <textarea
-                  {...field("address", true)}
-                  rows={3}
-                  onChange={(e) => {
-                    setPostcode(postcodeIn(e.target.value));
-                  }}
-                  autoComplete="street-address"
-                  className={`${textarea} ${fieldScroll}`}
-                />
-                <p id={`${id}-address-hint`} className={hint}>
-                  House number, street, town and postcode.
-                </p>
-                {message("address")}
-                <DeliveryNotice postcode={postcode} radius={settings?.deliveryRadius ?? null} hidden={!!errors.address} />
               </div>
             </div>
           </fieldset>
