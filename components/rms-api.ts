@@ -205,6 +205,8 @@ export type Menu = {
   accepting_orders: boolean;
   /** why ordering is closed, e.g. "… We take orders again tomorrow at 12:00." (blank when open) */
   closed_message?: string;
+  /** deliveries only within this many miles of the restaurant; null or missing: no limit */
+  delivery_radius_miles?: string | null;
   delivery_fee: string;
   minimum_order: string;
   max_quantity_per_item: number;
@@ -260,6 +262,16 @@ export type ApiOrder = {
 /** This website's branch menu: categories, products, options, delivery fee and minimum. */
 export const fetchMenu = (branch: string, signal?: AbortSignal) =>
   request<Menu>(`/branches/${encodeURIComponent(branch)}/menu/`, { signal });
+
+/** Whether the branch delivers to a postcode ("unknown": no limit set, or it can't be checked now). */
+export type DeliveryCheck = { status: "delivers" | "refused" | "unknown"; message: string };
+
+export const checkDelivery = (branch: string, postcode: string, signal?: AbortSignal) =>
+  request<DeliveryCheck>(`/branches/${encodeURIComponent(branch)}/delivery-check/`, {
+    method: "POST",
+    body: JSON.stringify({ postcode }),
+    signal,
+  });
 
 /** Places a delivery order. Prices are worked out by the server from the menu. */
 export const placeOrder = (

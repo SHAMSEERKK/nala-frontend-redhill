@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { clearCart, useCart, type CartLine } from "./cart";
 import CheckoutSummary from "./CheckoutSummary";
 import { Arrow, ConfirmationPending, goldButton } from "./Confirmation";
+import DeliveryNotice, { postcodeIn } from "./DeliveryNotice";
 import { errorText, fieldLabel, input, label, textarea } from "./form-styles";
 import { currency } from "./menu-data";
 import { bestOffer, orderConfirmedPath, orderHandoff, orderPath, reloadMenu, type PlacedOrder } from "./order-data";
@@ -17,7 +18,7 @@ type Field = "name" | "email" | "whatsapp" | "address";
 const fields: Field[] = ["name", "email", "whatsapp", "address"];
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// placeholder — NALA's delivery area isn't known yet, so any UK postcode in the address is accepted
+// a full UK postcode anywhere in the address (the restaurant's system checks it's close enough)
 const postcodePattern = /\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/i;
 
 const pennies = (amount: number) => Math.round(amount * 100) / 100;
@@ -61,6 +62,8 @@ export default function CheckoutForm() {
   const orderKey = useRef<string | null>(null);
   const [submitError, setSubmitError] = useState("");
   const hadLines = useRef(false);
+  // the postcode in the address so far, checked against the delivery distance as soon as it's complete
+  const [postcode, setPostcode] = useState<string | null>(null);
   const [payWith, setPayWith] = useState<PaymentOption | null>(null);
 
   // back from Stripe's payment page without paying: the order wasn't placed, and the cart is as it was
@@ -450,6 +453,9 @@ export default function CheckoutForm() {
                 <textarea
                   {...field("address", true)}
                   rows={3}
+                  onChange={(e) => {
+                    setPostcode(postcodeIn(e.target.value));
+                  }}
                   autoComplete="street-address"
                   className={`${textarea} ${fieldScroll}`}
                 />
@@ -457,6 +463,7 @@ export default function CheckoutForm() {
                   House number, street, town and postcode.
                 </p>
                 {message("address")}
+                <DeliveryNotice postcode={postcode} radius={settings?.deliveryRadius ?? null} hidden={!!errors.address} />
               </div>
             </div>
           </fieldset>

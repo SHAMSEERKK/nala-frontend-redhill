@@ -131,6 +131,8 @@ export type OrderSettings = {
   paymentOptions: PaymentOption[];
   /** whole-order deals on today */
   offers: MenuOffer[];
+  /** deliveries only within this many miles of the restaurant; null: no limit set */
+  deliveryRadius: number | null;
   deliveryFee: number;
   /** smallest subtotal accepted */
   deliveryMinimum: number;
@@ -138,6 +140,9 @@ export type OrderSettings = {
   maxQuantity: number;
   payment: string;
 };
+
+/** "3 miles", for the delivery limit. */
+export const miles = (distance: number) => `${distance} ${distance === 1 ? "mile" : "miles"}`;
 
 /** How guests can pay, as one sentence: online by card when the branch takes it, and its own
  * pay-on-delivery note ("Pay by cash when your order arrives."). */
@@ -221,6 +226,7 @@ function fromApi(menu: Menu): { courses: OrderCourse[]; catalog: Map<string, Ord
     closedMessage: menu.closed_message ?? "",
     paymentOptions: menu.payment_options?.length ? menu.payment_options : ["pay_on_delivery"],
     offers: menu.offers ?? [],
+    deliveryRadius: menu.delivery_radius_miles ? Number(menu.delivery_radius_miles) : null,
     deliveryFee: Number(menu.delivery_fee),
     deliveryMinimum: Number(menu.minimum_order),
     maxQuantity: menu.max_quantity_per_item,
