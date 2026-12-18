@@ -479,7 +479,7 @@ export default function CheckoutForm() {
                     />
                     {option === "card_online"
                       ? "Pay now by card, Apple Pay or Google Pay"
-                      : settings?.payment || "Pay by card or cash when your order arrives"}
+                      : settings?.payment || "Pay by cash when your order arrives"}
                   </label>
                 ))}
               </div>

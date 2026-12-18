@@ -189,7 +189,7 @@ export type MenuProduct = {
   variants: MenuVariant[];
 };
 
-/** card_online: pay now by card on Stripe's page; pay_on_delivery: card or cash at the door */
+/** card_online: pay now by card on Stripe's page; pay_on_delivery: cash at the door */
 export type PaymentOption = "card_online" | "pay_on_delivery";
 
 /** a whole-order deal; the server applies the best one when the order is placed */
